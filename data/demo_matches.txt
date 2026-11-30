@@ -1,0 +1,13 @@
+[
+  {
+    "title": "Junior Web Developer",
+    "company": "CodeWorks",
+    "tags": [
+      "HTML",
+      "CSS",
+      "Git"
+    ],
+    "match": 84,
+    "date": "30.11.2026, 22:55:43"
+  }
+]

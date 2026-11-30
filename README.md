@@ -106,6 +106,9 @@ postgresql://projekt_app:projekt_pass@localhost:5432/projekt_wdrozeniowy
 
 Pliki SQL: `db/init/01_schema.sql`, `db/init/02_seed.sql` — wykonują się **automatycznie** przy pierwszym starcie kontenera.
 
+Opis warstwy DB + spis zapytań: `db/README.md`.  
+Gotowe SQL-e pod API (dla backendu): `db/queries.md`.
+
 ### Przydatne komendy
 
 ```bash

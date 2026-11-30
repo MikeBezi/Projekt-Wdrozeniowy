@@ -68,9 +68,26 @@ CREATE TABLE matches (
     UNIQUE (user_id, job_id)
 );
 
+
+--Tworzenie rejects - odrzucone oferty (klik Odrzuć), żeby nie pokazywać ich znowu w swipe
+--id - tworzony automatycznie przez serwer
+--user_id - foreign key do users
+--job_id - foreign key do job_offers
+--rejected_at - data kliknięcia Odrzuć
+--unique(user_id, job_id) - ten sam user nie odrzuca tej samej oferty dwa razy
+CREATE TABLE rejects (
+    id          BIGSERIAL PRIMARY KEY,
+    user_id     INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    job_id      INTEGER NOT NULL REFERENCES job_offers(id) ON DELETE CASCADE,
+    rejected_at TIMESTAMP NOT NULL DEFAULT NOW(),
+    UNIQUE (user_id, job_id)
+);
+
 --Tworzenie indeksów - idx_cvs_user_id, idx_notes_user_id, idx_matches_user_id, idx_matches_job_id
 --nie wiem czy to jest potrzebne, ale lepiej jest to zrobić (jak co, można to usunąć)
 CREATE INDEX idx_cvs_user_id ON cvs(user_id);
 CREATE INDEX idx_notes_user_id ON notes(user_id);
 CREATE INDEX idx_matches_user_id ON matches(user_id);
 CREATE INDEX idx_matches_job_id ON matches(job_id);
+CREATE INDEX idx_rejects_user_id ON rejects(user_id);
+CREATE INDEX idx_rejects_job_id ON rejects(job_id);
