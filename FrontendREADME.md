@@ -1,6 +1,5 @@
-# Frontend — luźne pomysły / co poprawić
+# Frontend — luźne pomysły
 
-Stan teraz: auth + notatki + kreator CV + swipe ofert, wszystko na `localStorage` (+ backup plikowy).  
 Baza i `db/queries.md` już są — poniżej rzeczy, które fajnie rozbić na UI **i** osobne endpointy pod backend.
 
 ---
@@ -10,12 +9,11 @@ Baza i `db/queries.md` już są — poniżej rzeczy, które fajnie rozbić na UI
 **UI:** przed kartą oferty — „czego szukam”:
 - Frontend / Backend / Fullstack / Support / QA / Intern
 - technologie: HTML, CSS, JS, React, SQL, Git…
-- opcjonalnie: min. % dopasowania (suwak)
+- opcjonalnie(?): min. % dopasowania (suwak)
 
 **Backend (później):** np. `GET /api/jobs?tags=React,JavaScript`  
-albo filtr po stronie frontu na liście z `GET /api/jobs` (na start wystarczy).
+albo filtr po stronie frontu na liście z `GET /api/jobs`.
 
-**Po co:** swipe ma sens dopiero jak nie lecisz wszystkimi 12 ofertami pod rząd bez wyboru.
 
 ---
 
@@ -53,9 +51,9 @@ Login/rejestracja zostają osobno: `POST /api/auth/register`, `POST /api/auth/lo
 
 ---
 
-## 4. Notatki — też CRUD, nie tylko „doklej”
+## 4. Notatki
 
-- lista / dodaj / usuń (edycja tekstu na plus)
+- lista / dodaj / usuń
 - endpointy jak w `db/queries.md` (`notes`)
 - UI: krótsza lista + „archiwum” albo pin ważnych
 
@@ -66,63 +64,21 @@ Login/rejestracja zostają osobno: `POST /api/auth/register`, `POST /api/auth/lo
 **Oferty (swipe):**
 - karta, odrzuć / dopasuj
 - filtr z pkt. 1
-- dane z API, nie z tablicy `jobs[]` w JS
+
 
 **Moje dopasowania:**
 - osobna sekcja / zakładka: lista zaakceptowanych (JOIN z queries)
 - możliwość cofnięcia dopasowania
 
-Odrzucenia: na start tylko lokalnie („nie pokazuj znowu”) albo później tabela `rejects` w DB.
+Odrzucenia: tabela `rejects` w DB.
 
 ---
 
 ## 6. UX / layout (bez API)
 
-- zakładki: Profil | CV | Oferty | Dopasowania | Notatki (dashboard mniej „ściany”)
-- mobile: duże przyciski swipe
+- zakładki: Profil | CV | Oferty | Dopasowania | Notatki | Odrzucone
 - stany puste: „Brak CV — dodaj pierwsze”, „Brak matchy”
 - loading / błąd fetcha („baza niedostępna”)
-- `style.css` — dokończyć wygląd (teraz praktycznie pusty)
 
 ---
 
-## 7. Auth UX
-
-- komunikaty błędów jaśniejsze (login zajęty, złe hasło)
-- nie trzymać hasła w localStorage plaintext (jak pójdzie backend — sesja/token)
-- „Zapamiętaj mnie” opcjonalnie (tylko z prawdziwym backendem)
-
----
-
-## 8. Match score — mądrzej
-
-Teraz: sztywny % przy ofercie.
-
-Pomysł: liczyć z skills aktualnego CV vs `tags` oferty (prosty overlap % na froncie albo w SQL/backendzie).  
-Checkboxy filtrów + to CV = spójna historia na obronę.
-
----
-
-## Sugestia kolejności (żeby nie zabić tematu)
-
-1. Zakładki + filtry ofert (UI)  
-2. Odpięcie `jobs[]` → fetch listy ofert (jak backend da endpoint)  
-3. CV CRUD jako osobny widok + endpointy  
-4. Profil / zmiana danych  
-5. Widok „Moje dopasowania”  
-6. Liczenie match % z CV  
-
----
-
-## Mapowanie na DB (żeby front wiedział co wołać)
-
-| Feature front | Tabela / queries |
-|---------------|------------------|
-| Auth | `users` |
-| Profil | `users` (+ ewentualnie nowe kolumny później) |
-| CV | `cvs` |
-| Notatki | `notes` |
-| Oferty + filtry | `job_offers` |
-| Dopasuj / lista matchy | `matches` (+ JOIN) |
-
-Szczegóły SQL: `db/queries.md` · opis DB: `db/README.md`.

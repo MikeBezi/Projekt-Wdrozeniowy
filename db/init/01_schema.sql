@@ -83,7 +83,8 @@ CREATE TABLE rejects (
     UNIQUE (user_id, job_id)
 );
 
---Tworzenie indeksów - idx_cvs_user_id, idx_notes_user_id, idx_matches_user_id, idx_matches_job_id
+--Tworzenie indeksów - idx_cvs_user_id, idx_notes_user_id, idx_matches_user_id, idx_matches_job_id,
+-- idx_rejects_user_id, idx_rejects_job_id
 --nie wiem czy to jest potrzebne, ale lepiej jest to zrobić (jak co, można to usunąć)
 CREATE INDEX idx_cvs_user_id ON cvs(user_id);
 CREATE INDEX idx_notes_user_id ON notes(user_id);
