@@ -71,6 +71,13 @@ test('API trzyma konto, wynik i oferty w Postgresie', async (t) => {
     const me = await request(port, 'GET', '/api/me', {cookie: registered.cookie});
     assert.equal(me.status, 200);
     assert.equal(me.json.user.role, 'user');
+    const bossLogin = 'e' + stamp;
+    const boss = await request(port, 'POST', '/api/auth/register', {
+      body: {login: bossLogin, email: bossLogin + '@example.com', password, displayName: 'Firma', autoLogin: true, role: 'employer'}
+    });
+    assert.equal(boss.status, 201);
+    const bossMe = await request(port, 'GET', '/api/me', {cookie: boss.cookie});
+    assert.equal(bossMe.json.user.role, 'employer');
     assert.ok(me.json.jobs.length >= 54);
     assert.equal(me.json.jobs.some(job => job.id === 'job-101'), true);
     assert.equal('match' in me.json.jobs[0], false);
@@ -303,7 +310,7 @@ test('API trzyma konto, wynik i oferty w Postgresie', async (t) => {
     const again = await request(port, 'GET', '/api/me', {cookie: loggedOut.cookie});
     assert.equal(again.status, 401);
   } finally {
-    await db.query('DELETE FROM users WHERE login = $1', [login]);
+    await db.query('DELETE FROM users WHERE login = ANY($1::text[])', [[login, 'e' + stamp]]);
     await new Promise(resolve => server.close(resolve));
   }
 });

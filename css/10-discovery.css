@@ -1401,3 +1401,54 @@ button.admin-stat small {
 .dark .employer-match-job strong {
   color: #efeaff;
 }
+
+.role-choice {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin: 6px 0 14px;
+}
+
+.role-option {
+  position: relative;
+  display: block;
+  cursor: pointer;
+}
+
+.role-option input {
+  position: absolute;
+  opacity: 0;
+}
+
+.role-option span {
+  display: block;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+}
+
+.role-option strong {
+  display: block;
+  color: var(--text);
+}
+
+.role-option small {
+  color: var(--muted);
+}
+
+.role-option input:checked + span {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+}
+
+.role-option input:focus-visible + span {
+  outline: 3px solid rgba(66, 99, 235, .25);
+  outline-offset: 2px;
+}
+
+@media (max-width: 560px) {
+  .role-choice {
+    grid-template-columns: 1fr;
+  }
+}

@@ -463,13 +463,14 @@ async function apiRoute(req, res, url) {
     if (!validEmail(email)) throw fail(400, 'Podaj poprawny adres e-mail, np. nazwa@domena.pl.');
     if (!strongPassword(password)) throw fail(400, 'Hasło nie spełnia wszystkich wymagań.');
     const code = recoveryCode();
+    const role = body.role === 'employer' ? 'employer' : 'user';
     const profile = emptyProfile(email, displayName, login);
     let userId;
     try {
       const inserted = await db.query(
-        `INSERT INTO users (login, email, password_hash, recovery_hash, profile)
-         VALUES ($1, $2, $3, $4, $5::jsonb) RETURNING id, login, email, created_at`,
-        [login, email, hashPassword(password), hashPassword(code), JSON.stringify(profile)]
+        `INSERT INTO users (login, email, password_hash, recovery_hash, role, profile)
+         VALUES ($1, $2, $3, $4, $5, $6::jsonb) RETURNING id, login, email, created_at`,
+        [login, email, hashPassword(password), hashPassword(code), role, JSON.stringify(profile)]
       );
       userId = inserted.rows[0].id;
     } catch (error) {
