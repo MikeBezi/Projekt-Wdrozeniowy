@@ -1,17 +1,17 @@
 {
-  "name": "praca_studia_projekt",
-  "version": "1.0.0",
-  "description": "",
-  "main": "script.js",
+  "name": "jobmatch",
+  "version": "9.0.0",
+  "description": "JobMatch — oferty, CV i dopasowanie tekstowe",
+  "main": "server.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "start": "node server.js"
+    "start": "node server.js",
+    "test": "node --test"
   },
-  "keywords": [],
-  "author": "",
   "license": "ISC",
   "type": "commonjs",
   "dependencies": {
-    "express": "^5.2.1"
+    "mammoth": "1.13.1",
+    "pdfjs-dist": "4.10.38",
+    "pg": "8.23.1"
   }
 }

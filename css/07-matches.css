@@ -1,0 +1,173 @@
+/* Matches & notes */
+.compact-select {
+  min-width: 145px;
+}
+
+.matches-list {
+  display: grid;
+  gap: 10px;
+}
+
+.match-item {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 14px;
+  border: 1px solid #edf0f5;
+  border-radius: 12px;
+}
+
+.match-item-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.match-item-main strong {
+  display: block;
+  font-size: 12px;
+}
+
+.match-item-main small {
+  display: block;
+  color: #929caf;
+  font-size: 10px;
+  margin-top: 3px;
+}
+
+.match-actions {
+  display: flex;
+  gap: 7px;
+}
+
+.notes-layout {
+  display: grid;
+  grid-template-columns: minmax(280px,.8fr) minmax(0,1.2fr);
+  gap: 18px;
+  align-items: start;
+}
+
+.note-editor {
+  position: sticky;
+  top: 18px;
+}
+
+.checkbox-line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #66728a;
+  font-size: 11px;
+  margin-top: 8px;
+}
+
+.notes-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 2px 0 14px;
+}
+
+.segmented-control {
+  display: flex;
+  gap: 3px;
+  padding: 3px;
+  border-radius: 9px;
+  background: #eceff5;
+}
+
+.segment {
+  border: 0;
+  border-radius: 7px;
+  padding: 7px 12px;
+  background: transparent;
+  color: #8993a6;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.segment.active {
+  background: #fff;
+  color: var(--primary);
+  box-shadow: 0 2px 5px #1d2e4b10;
+}
+
+.notes-grid {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 11px;
+}
+
+.note-card {
+  padding: 15px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  min-height: 145px;
+  display: flex;
+  flex-direction: column;
+}
+
+.note-card.pinned {
+  border-color: #e8d8a8;
+  background: #fffefa;
+}
+
+.note-card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.note-card h3 {
+  font: 800 12px Manrope;
+  margin: 0 0 8px;
+}
+
+.pin-label {
+  color: #c28a2f;
+  font-size: 9px;
+  font-weight: 800;
+}
+
+.note-card p {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: #77839a;
+  font-size: 11px;
+  line-height: 1.65;
+  margin: 0;
+  flex: 1;
+}
+
+.note-card-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 13px;
+  padding-top: 9px;
+  border-top: 1px solid #f0f2f6;
+}
+
+.note-card-bottom small {
+  color: #a1a9b8;
+  font-size: 9px;
+}
+
+.note-card-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.note-card-actions button {
+  border: 0;
+  background: none;
+  color: #929caf;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px;
+}
+
+.note-card-actions button:hover {
+  color: var(--primary);
+}

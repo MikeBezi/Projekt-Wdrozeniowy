@@ -1,0 +1,9 @@
+Kandydat Testowy
+Podsumowanie
+Junior Frontend Developer. Informatyka i tworzenie stron internetowych.
+Umiejętności
+HTML, CSS, JavaScript, Git
+Doświadczenie
+Projekty edukacyjne: tworzenie stron internetowych.
+Wykształcenie
+Przykładowe studia informatyczne.

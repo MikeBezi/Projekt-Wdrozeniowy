@@ -1,85 +1,218 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pl">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>front-adam 80303</title>
-  <link rel="stylesheet" href="style.css" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f6f8fc">
+  <meta name="description" content="JobMatch — znajdź pracę dopasowaną do swoich umiejętności.">
+  <title>JobMatch — znajdź pracę dla siebie</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/00-base.css">
+  <link rel="stylesheet" href="css/01-auth.css">
+  <link rel="stylesheet" href="css/02-app.css">
+  <link rel="stylesheet" href="css/03-dashboard.css">
+  <link rel="stylesheet" href="css/04-profile.css">
+  <link rel="stylesheet" href="css/05-cv.css">
+  <link rel="stylesheet" href="css/06-jobs.css">
+  <link rel="stylesheet" href="css/07-matches.css">
+  <link rel="stylesheet" href="css/08-modal.css">
+  <link rel="stylesheet" href="css/09-uzupelnienia.css">
+  <link rel="stylesheet" href="css/10-discovery.css">
 </head>
 <body>
-  <div class="bg-animation"></div>
-
-  <main class="app">
-    <header class="topbar hidden" id="topbar">
-      <div>
-        <h1>front-adam 80303</h1>
-        <p>Mini portal pracy: Pracuj.pl + Tinder</p>
-      </div>
-      <div class="user-box">
-        <span id="loggedUserText"></span>
-        <button id="logoutBtn" class="btn btn-dark">Wyloguj</button>
-      </div>
-    </header>
-
-    <section class="card auth-card" id="authSection">
-      <h2>Rejestracja / Logowanie</h2>
-      <p class="muted">Utwórz konto, aby korzystać z kreatora CV i ofert pracy.</p>
-      <div class="form-grid">
-        <input id="loginInput" placeholder="Login / imię i nazwisko" autocomplete="off" />
-        <input id="passwordInput" type="password" placeholder="Hasło" autocomplete="off" />
-      </div>
-      <div class="buttons-row">
-        <button id="registerBtn" class="btn btn-primary">Zarejestruj</button>
-        <button id="loginBtn" class="btn btn-secondary">Zaloguj</button>
-      </div>
-      <p id="authMessage" class="message"></p>
-    </section>
-
-    <section class="dashboard hidden" id="dashboard">
-      <section class="welcome-panel slide-in">
-        <h2 id="welcomeTitle">Witaj</h2>
-        <p>Twoje dane są przypisane do konta. Możesz wrócić do poprzednich CV i je poprawić.</p>
-        <div class="stats">
-          <div><strong id="cvCount">0</strong><span>CV</span></div>
-          <div><strong id="matchCount">0</strong><span>Dopasowań</span></div>
-          <div><strong id="noteCount">0</strong><span>Notatek</span></div>
-        </div>
+  <div class="auth-shell" id="authView">
+    <div class="auth-brand"><a class="brand" href="#"><span class="brand-mark">J</span><span>jobmatch<span class="brand-dot">.</span></span></a><span class="auth-note">Twoja kolejna zawodowa przygoda zaczyna się tutaj.</span></div>
+    <main class="auth-layout">
+      <section class="auth-intro">
+        <span class="eyebrow">PRACA DOPASOWANA DO CIEBIE</span>
+        <h1>Znajdź pracę,<br><span>która pasuje.</span></h1>
+        <p>Przeglądaj oferty, porównuj wymagania ze swoim CV i zapisuj najlepsze dopasowania w jednym miejscu.</p>
+        <div class="auth-points"><div><span class="point-icon">✓</span> Oferty dopasowane do Twoich umiejętności</div><div><span class="point-icon">✓</span> Wiele wersji CV w jednym miejscu</div><div><span class="point-icon">✓</span> Twoja osobista lista dopasowań</div></div>
+        <div class="auth-decoration"><div class="decoration-card"><span class="mini-label">ŚREDNIE DOPASOWANIE</span><strong>86%</strong><div class="progress"><span style="width:86%"></span></div><small>Twoje umiejętności robią różnicę.</small></div><div class="decoration-orb orb-one"></div><div class="decoration-orb orb-two"></div></div>
       </section>
-
-      <section class="card note-card">
-        <h2>Notatnik</h2>
-        <p class="muted">Notatki zapisują się osobno dla aktualnego użytkownika.</p>
-        <textarea id="notesArea" placeholder="Wpisz notatki, pomysły albo listę zadań..."></textarea>
-        <button id="saveNotesBtn" class="btn btn-secondary full">Zapisz notatkę</button>
-        <div id="notesList" class="list"></div>
+      <section class="auth-card">
+        <div class="auth-tabs"><button class="auth-tab active" data-auth-tab="login">Logowanie</button><button class="auth-tab" data-auth-tab="register">Rejestracja</button></div>
+        <div class="auth-heading"><h2 id="authTitle">Witaj ponownie!</h2><p id="authSubtitle">Zaloguj się, aby kontynuować.</p></div>
+        <form id="authForm" autocomplete="off" novalidate>
+          <label class="field-label" for="authLogin">Login</label><input id="authLogin" class="field" autocomplete="off" autocapitalize="none" placeholder="Login" required>
+          <div id="registerFields" class="hidden"><label class="field-label" for="authName">Imię i nazwisko</label><input id="authName" class="field" autocomplete="name" placeholder="Jak mamy się do Ciebie zwracać?"><label class="field-label" for="authEmail">Adres e-mail</label><input id="authEmail" class="field" type="email" autocomplete="email" placeholder="adres@email.com"></div>
+          <div id="registerChoice" class="register-choice hidden"><label><input type="checkbox" id="autoLoginAfterRegister"> Zaloguj mnie automatycznie po utworzeniu konta</label><small>Jeśli odznaczysz tę opcję, przejdziesz do samodzielnego logowania.</small></div><label class="field-label" for="authPassword">Hasło</label><div class="password-wrap"><input id="authPassword" class="field" type="password" autocomplete="new-password" placeholder="Hasło" required><button type="button" class="password-toggle" data-toggle-password="authPassword" aria-label="Pokaż hasło">◉</button></div>
+          <div id="passwordRules" class="password-rules hidden" aria-live="polite"></div><div id="authMessage" class="form-message" role="status" aria-live="polite"></div>
+          <button class="button button-primary button-wide" id="authSubmit" type="submit">Zaloguj się <span>→</span></button>
+        </form>
+        <button type="button" class="text-button" id="recoverAccount">Nie pamiętasz loginu lub hasła?</button><p class="auth-legal">Kontynuując, korzystasz z demonstracyjnej wersji aplikacji. Konta, CV i dopasowania zapisuje lokalna baza. Oryginał pliku CV zostaje w tej przeglądarce.</p>
       </section>
+    </main>
+    <footer class="auth-footer">© <span id="year"></span> JobMatch <span>•</span> Znajdź swoje miejsce.</footer>
+  </div>
 
-      <section class="card cv-card">
-        <h2>Kreator CV</h2>
-        <p class="muted">Możesz zapisać kilka wersji CV i wrócić do edycji później.</p>
-        <div class="form-grid">
-          <input id="cvName" placeholder="Nazwa CV, np. Front-End Junior" />
-          <input id="cvPosition" placeholder="Stanowisko, np. Frontend Developer" />
-          <input id="cvSkills" placeholder="Umiejętności, np. HTML, CSS, JavaScript" />
-        </div>
-        <textarea id="cvDescription" placeholder="Krótki opis doświadczenia"></textarea>
-        <button id="saveCvBtn" class="btn btn-accent full">Zapisz CV</button>
-        <h3>Moje zapisane CV</h3>
-        <div id="cvList" class="list"></div>
-      </section>
+  <div class="app-shell hidden" id="appView">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand sidebar-brand" id="sidebarBrand" href="#jobs" data-view="jobs"><span class="brand-mark">J</span><span>jobmatch<span class="brand-dot">.</span></span></a>
+      <div class="workspace-label">MENU GŁÓWNE</div>
+      <nav class="main-nav" aria-label="Nawigacja główna">
+        <button class="nav-link nav-for-candidate active" data-view="jobs"><span class="nav-icon">⌕</span> Odkrywaj</button>
+        <button class="nav-link nav-for-candidate" data-view="dashboard"><span class="nav-icon">▦</span> Przegląd</button>
+        <button class="nav-link nav-for-member" data-view="profile"><span class="nav-icon">♙</span> Profil</button>
+        <button class="nav-link nav-for-candidate" data-view="cvs"><span class="nav-icon">▤</span> Moje CV <span class="nav-count" id="navCvCount">0</span></button>
+        <button class="nav-link nav-for-candidate" data-view="matches"><span class="nav-icon">♡</span> Moje matche <span class="nav-count" id="navMatchCount">0</span></button>
+        <button class="nav-link hidden" id="navCandidates" data-view="candidates"><span class="nav-icon">☰</span> Kandydaci</button>
+        <button class="nav-link hidden" id="navMyOffers" data-view="my-offers"><span class="nav-icon">▣</span> Moje oferty</button>
+        <button class="nav-link hidden" id="navMessages" data-view="messages"><span class="nav-icon">✉</span> Wiadomości</button>
+        <button class="nav-link hidden" id="navMyReports" data-view="reports"><span class="nav-icon">⚑</span> Zgłoszenia</button>
+        <button class="nav-link nav-for-admin hidden" data-view="admin"><span class="nav-icon">▦</span> Pulpit</button>
+        <button class="nav-link nav-for-admin hidden" data-view="reports"><span class="nav-icon">⚑</span> Zgłoszenia</button>
+        <button class="nav-link nav-for-admin hidden" data-view="accounts"><span class="nav-icon">☰</span> Konta</button>
+        <button class="nav-link nav-for-admin hidden" data-view="blocked"><span class="nav-icon">⊘</span> Zablokowane</button>
+      </nav>
+      <div class="sidebar-bottom"><div class="help-card" id="helpCard"><div class="help-icon">✦</div><strong>Mały krok, duża zmiana.</strong><p>Uzupełnij CV, aby otrzymywać trafniejsze dopasowania.</p><button class="text-button" data-view="cvs">Uzupełnij CV <span>→</span></button></div><div class="sidebar-user"><button type="button" class="sidebar-identity" id="sidebarIdentity" data-view="profile" title="Otwórz profil"><span class="avatar" id="sidebarAvatar">U</span><span class="sidebar-user-info"><strong id="sidebarName">Użytkownik</strong><small id="sidebarLogin">konto</small></span></button><button class="icon-button" id="logoutBtn" title="Wyloguj" aria-label="Wyloguj">↗</button></div></div>
+    </aside>
 
-      <section class="card jobs-card">
-        <h2>Oferty pracy</h2>
-        <p class="muted">Dopasuj oferty jak w aplikacji randkowej: odrzuć albo zaakceptuj.</p>
-        <div id="jobCard" class="job-card"></div>
-        <div class="buttons-row center">
-          <button id="rejectJobBtn" class="btn btn-danger">Odrzuć</button>
-          <button id="acceptJobBtn" class="btn btn-success">Dopasuj</button>
-        </div>
-      </section>
-    </section>
-  </main>
+    <main class="main-area">
+      <header class="topbar"><button class="mobile-menu icon-button" id="mobileMenu" aria-label="Otwórz menu">☰</button><div class="breadcrumb"><span>Workspace</span><b>/</b><strong id="pageTitle">Odkrywaj</strong></div><div class="topbar-right"><span class="today-label" id="todayLabel"></span></div></header>
+      <div class="content-wrap">
+        <section class="view-section" id="view-dashboard">
+          <div class="page-heading"><div><span class="eyebrow">TWOJA AKTYWNOŚĆ</span><h1 id="welcomeHeading">Dzień dobry!</h1><p>Wróć do ofert, które Cię zainteresowały.</p></div><button class="button button-primary" data-view="jobs">Odkrywaj oferty →</button></div>
+          <section class="panel"><div class="panel-heading"><div><h2>Ostatnie dopasowania</h2><p>Łącznie zapisano <strong id="statMatches">0</strong> ofert.</p></div><button class="text-button" data-view="matches">Wszystkie →</button></div><div id="dashboardMatches" class="compact-jobs"></div></section>
+        </section>
 
-  <script src="script.js"></script>
-</body>
+        <section class="view-section" id="view-profile">
+          <div class="page-heading"><div><span class="eyebrow">USTAWIENIA KONTA</span><h1>Twój profil</h1><p>Zarządzaj danymi i preferencjami zawodowymi.</p></div></div>
+          <div class="profile-layout"><section class="panel profile-summary"><div class="profile-cover"></div><div class="profile-avatar" id="profileAvatar">U</div><label class="photo-label">Zmień zdjęcie<input id="profilePhoto" type="file" accept="image/png,image/jpeg,image/webp"></label><p id="profileHeadline"></p><p id="profileLocationView"></p><h2 id="profileDisplayName">Użytkownik</h2><p id="profileEmail">Nie dodano adresu e-mail</p><span class="status-pill"><i></i> Konto aktywne</span><div class="profile-summary-stats"><div><strong id="profileCvCount">0</strong><small>CV</small></div><div><strong id="profileMatchCount">0</strong><small>Matchy</small></div></div><div id="profilePublic"></div></section><section class="panel"><div class="panel-heading"><div><h2>Edytuj profil</h2><p>Uzupełnij informacje widoczne w Twoim profilu.</p></div></div><form id="profileForm" class="form-layout"><div class="form-row"><div><label class="field-label" for="profileName">Imię i nazwisko / nazwa</label><input class="field" id="profileName" required></div><div><label class="field-label" for="profileEmailInput">Adres e-mail</label><input class="field" id="profileEmailInput" type="email" placeholder="adres@email.com"></div></div><div><label class="field-label" for="profilePosition">Preferowane stanowisko</label><input class="field" id="profilePosition" placeholder="np. Junior Frontend Developer"></div><div><label class="field-label" for="profileLocation">Lokalizacja</label><input class="field" id="profileLocation"></div><div><label class="field-label" for="profileAbout">O mnie</label><textarea class="field" id="profileAbout" rows="4"></textarea></div><div><label class="field-label" for="profileExperience">Doświadczenie zawodowe</label><textarea class="field" id="profileExperience" rows="4"></textarea></div><div><label class="field-label" for="profileEducation">Wykształcenie</label><textarea class="field" id="profileEducation" rows="3"></textarea></div><div><label class="field-label" for="profileSkills">Umiejętności</label><input class="field" id="profileSkills"></div><div class="form-actions"><span class="inline-message" id="profileMessage"></span><button class="button button-primary" type="submit">Zapisz profil</button></div></form><div class="section-divider"></div><div class="panel-heading"><div><h2>Zmiana hasła</h2><p>Użyj silnego, unikalnego hasła.</p></div></div><button type="button" class="button button-secondary" id="recoverySetup">Utwórz kod odzyskiwania konta</button><form id="passwordForm" class="form-layout"><div class="form-row"><div><label class="field-label" for="oldPassword">Obecne hasło</label><input class="field" id="oldPassword" name="oldPassword" type="password" required></div><div><label class="field-label" for="newPassword">Nowe hasło</label><input class="field" id="newPassword" name="newPassword" type="password" minlength="6" required></div></div><div class="form-actions"><span class="inline-message" id="passwordMessage"></span><button class="button button-secondary" type="submit">Zmień hasło</button></div></form></section></div>
+          <section class="panel hidden" id="otherProfilesPanel"><div class="panel-heading"><div><h2>Inne profile</h2><p>Otwórz kartę osoby. Przycisk zgłoszenia jest na niej.</p></div></div><div id="otherProfiles" class="profile-directory"></div></section>
+        </section>
+
+        <section class="view-section" id="view-cvs">
+          <div class="page-heading"><div><span class="eyebrow">TWOJE DOKUMENTY</span><h1>Moje CV</h1><p>Twórz różne wersje CV i wybierz tę, która najlepiej pasuje do poszukiwań.</p></div><button class="button button-primary" id="newCvBtn">＋ Dodaj CV</button></div>
+          <div class="cv-layout"><section class="panel cv-form-panel hidden" id="cvFormPanel"><div class="panel-heading"><div><h2 id="cvFormTitle">Utwórz nowe CV</h2><p>Wgraj dokument, sprawdź sekcje i zapisz.</p></div></div><form id="cvForm" class="form-layout"><input type="hidden" id="cvId"><label class="field-label" for="cvImport">Wgraj CV (PDF, DOCX, TXT)</label><input class="field" type="file" id="cvImport" accept=".pdf,.docx,.txt"><div id="importStatus" role="status">Wybierz dokument (do 10 MB).</div><div id="cvPreview" class="document-preview hidden"></div><div class="cv-section-editor"><div class="panel-heading"><div><h2>Treść Twojego CV</h2><p>Edytuj poszczególne sekcje. Zmiany wpływają na dopasowania.</p></div></div><div id="cvSections"></div><button type="button" class="button button-secondary" id="addCvSection">＋ Dodaj sekcję</button><textarea id="cvRaw" hidden></textarea><button type="button" class="button button-ghost" id="resumePrint">Eksportuj CV do PDF</button></div>
+<div hidden><input id="cvName"><input id="cvPosition"><select class="field" id="cvIndustry"><option value="">Wybierz branżę</option><option value="IT">IT i technologie</option><option value="Gastronomia">Gastronomia i hotelarstwo</option><option value="Sprzedaż">Sprzedaż i obsługa klienta</option><option value="Administracja">Administracja i biuro</option><option value="Marketing">Marketing i media</option><option value="Logistyka">Logistyka i transport</option><option value="Medycyna">Zdrowie i medycyna</option><option value="Edukacja">Edukacja</option><option value="Produkcja">Produkcja</option><option value="Budownictwo">Budownictwo</option><option value="Finanse">Finanse</option><option value="Transport">Transport</option><option value="Usługi">Usługi</option><option value="Automatyka">Automatyka</option><option value="Inne">Inna branża</option></select><input id="cvSummary"><input id="cvSkills"><input id="cvExperience"><input id="cvEducation"><input id="cvLanguages"><input id="cvCertificates"><input id="cvDescription"></div><div class="form-actions"><button class="button button-primary" type="submit" id="saveCvBtn">Zapisz CV</button><button class="button button-ghost" type="button" id="cancelCvBtn">Anuluj</button></div><div class="inline-message" id="cvMessage"></div></form></section><section class="cv-list-area"><div class="list-heading"><div><h2>Zapisane dokumenty</h2><p id="cvListSubtitle">Twoje wersje CV</p></div><span class="count-bubble" id="cvListCount">0</span></div><div id="cvList" class="cv-list"></div></section></div>
+        </section>
+
+        <section class="view-section active" id="view-jobs">
+          <div class="page-heading"><div><span class="eyebrow">NASTĘPNY KROK W KARIERZE</span><h1>Odkrywaj</h1><p>Jedna oferta. Jedna decyzja. Twój następny krok.</p></div><div class="job-summary-chip"><span class="live-dot"></span><strong id="jobsAvailableCount">0</strong> ofert w kolejce</div></div>
+          <div class="jobs-layout"><aside class="panel filters-panel"><div class="filter-heading"><h2>Filtry</h2><button class="text-button" id="clearFiltersBtn">Wyczyść</button></div><div class="filter-group"><div class="filter-fold-head"><h3>Branża</h3><button type="button" class="text-button" id="toggleRoles" data-action="toggle-roles">Rozwiń</button></div><div id="roleFilters" class="check-list is-collapsed"></div></div><div class="filter-group"><div class="filter-fold-head"><h3>Umiejętności</h3><button type="button" class="text-button" id="toggleTechs" data-action="toggle-techs">Rozwiń</button></div><div id="techFilters" class="chip-filters is-collapsed"></div></div><div class="filter-group"><div class="range-heading"><h3>Minimalne dopasowanie</h3><strong id="minMatchValue">0%</strong></div><input type="range" id="minMatch" min="0" max="100" step="5" value="0" class="range-input"><div class="range-labels"><span>0%</span><span>100%</span></div></div></aside><section class="jobs-main"><div class="jobs-toolbar"><div class="search-field"><span>⌕</span><input id="jobSearch" placeholder="Szukaj stanowiska lub firmy..."></div><select id="jobSort" class="select-field" aria-label="Sortuj oferty"><option value="match">Najlepsze dopasowanie</option><option value="newest">Najnowsze</option><option value="title">Nazwa stanowiska</option></select></div><div class="jobs-result-label"><span id="jobsResultCount">0 ofert</span><span>Przesuń się w stronę nowej pracy</span></div><div id="jobCards" class="job-grid swipe-deck"></div><div class="swipe-controls"><button id="undoSwipe" class="round-action" title="Cofnij ostatnią decyzję" aria-label="Cofnij ostatnią decyzję">↶</button><span>← Odrzuć · Polub →</span></div><p class="swipe-hint">Przeciągnij kartę lub użyj strzałek na klawiaturze.</p><div id="jobEmpty" class="empty-state hidden"><div class="empty-icon">⌕</div><h3>Nie znaleźliśmy takich ofert</h3><p>Zmień filtry lub wyczyść wyszukiwanie, aby zobaczyć więcej propozycji.</p><button class="button button-secondary" id="emptyClearFilters">Wyczyść filtry</button> <button class="button button-ghost" id="resetRejected">Przywróć odrzucone</button> <button class="button button-ghost" data-view="cvs">Moje CV</button></div></section></div>
+        </section>
+
+        <section class="view-section" id="view-admin">
+          <div class="page-heading"><div><span class="eyebrow">ADMINISTRACJA</span><h1>Pulpit</h1><p>Zgłoszenia, konta i blokady. To konto nie ma profilu kandydata.</p></div></div>
+          <div class="stats-grid">
+            <button type="button" class="stat-card admin-stat" data-view="reports"><span class="stat-top">Zgłoszenia</span><strong id="adminReportCount">0</strong><small>niezamknięte</small></button>
+            <button type="button" class="stat-card admin-stat" data-view="accounts"><span class="stat-top">Użytkownicy</span><strong id="adminUserCount">0</strong><small>kandydaci</small></button>
+            <button type="button" class="stat-card admin-stat" data-view="accounts"><span class="stat-top">Pracodawcy</span><strong id="adminEmployerCount">0</strong><small>konta publikujące</small></button>
+            <button type="button" class="stat-card admin-stat" data-view="blocked"><span class="stat-top">Zablokowane</span><strong id="adminBlockedCount">0</strong><small>bez logowania</small></button>
+          </div>
+          <section class="panel">
+            <div class="panel-heading"><div><h2>Hasło</h2><p>Zmiana hasła tego konta.</p></div></div>
+            <form id="adminPasswordForm" class="form-layout">
+              <div class="form-row">
+                <div><label class="field-label" for="adminOldPassword">Obecne hasło</label><input class="field" id="adminOldPassword" name="oldPassword" type="password" required></div>
+                <div><label class="field-label" for="adminNewPassword">Nowe hasło</label><input class="field" id="adminNewPassword" name="newPassword" type="password" minlength="6" required></div>
+              </div>
+              <div class="form-actions"><span class="inline-message" id="adminPasswordMessage"></span><button class="button button-secondary" type="submit">Zmień hasło</button></div>
+            </form>
+          </section>
+        </section>
+
+        <section class="view-section" id="view-reports">
+          <div class="page-heading"><div><span class="eyebrow">ZGŁOSZENIA</span><h1 id="reportHeading">Zgłoszenia</h1><p id="reportLead">Kolejka spraw. Status i blokadę ustawia admin.</p></div></div>
+          <section class="panel">
+            <div class="panel-heading"><div><h2 id="reportListTitle">Zgłoszenia</h2><p>Profil zgłasza się z jego karty, ofertę ze szczegółów.</p></div></div>
+            <div id="reportList"></div>
+          </section>
+        </section>
+
+        <section class="view-section" id="view-accounts">
+          <div class="page-heading"><div><span class="eyebrow">ADMINISTRACJA</span><h1>Konta</h1><p>Nazwa otwiera profil. Blokada kończy sesję i nie puszcza na logowanie.</p></div></div>
+          <div class="reports-layout">
+            <section class="panel"><div class="panel-heading"><div><h2>Użytkownicy</h2><p id="accountUserCount">0 kont</p></div></div><div id="accountUsers"></div></section>
+            <section class="panel"><div class="panel-heading"><div><h2>Pracodawcy</h2><p id="accountEmployerCount">0 kont</p></div></div><div id="accountEmployers"></div></section>
+          </div>
+        </section>
+
+        <section class="view-section" id="view-blocked">
+          <div class="page-heading"><div><span class="eyebrow">ADMINISTRACJA</span><h1>Zablokowane</h1><p>Te same konta, tylko z blokadą. Nazwa otwiera profil, także zablokowany.</p></div></div>
+          <section class="panel"><div class="panel-heading"><div><h2>Konta bez logowania</h2><p id="blockedCount">0 kont</p></div></div><div id="blockedAccounts"></div></section>
+        </section>
+
+        <section class="view-section" id="view-offer">
+          <div class="page-heading"><div><span class="eyebrow" id="offerEyebrow">OFERTA</span><h1 id="offerHeading">Oferta</h1><p id="offerLead">Stanowisko, wymagania i konto, które je dodało.</p></div><button class="button button-ghost" type="button" data-action="offer-back">Wróć</button></div>
+          <div id="offerPage"></div>
+        </section>
+
+        <section class="view-section" id="view-employer">
+          <div class="page-heading"><div><span class="eyebrow" id="personEyebrow">PROFIL</span><h1 id="personHeading">Profil</h1><p id="personLead">Dane konta.</p></div><button class="button button-ghost" type="button" data-action="person-back">Wróć</button></div>
+          <div id="employerPage"></div>
+        </section>
+
+        <section class="view-section" id="view-candidates">
+          <div class="page-heading"><div><span class="eyebrow">PANEL PRACODAWCY</span><h1>Kandydaci</h1><p>Osoby, które polubiły ofertę. Serce bierze, krzyżyk odrzuca.</p></div></div>
+          <section class="panel"><div class="panel-heading"><div><h2>Kolejka</h2><p id="candidateCount">0 osób</p></div></div><div id="candidateDeck" class="job-grid"></div></section>
+          <section class="panel"><div class="panel-heading"><div><h2>Matche</h2><p id="employerMatchCount">0 osób</p></div></div><div id="employerMatchList"></div></section>
+        </section>
+
+        <section class="view-section" id="view-messages">
+          <div class="page-heading"><div><span class="eyebrow">ROZMOWA</span><h1>Wiadomości</h1><p>Czat między kandydatem a pracodawcą.</p></div></div>
+          <div class="messages-layout">
+            <section class="panel"><div class="panel-heading"><div><h2>Rozmowy</h2></div></div><div id="threadList" class="thread-list"></div></section>
+            <section class="panel"><div class="panel-heading"><div><h2 id="chatHeading">Wybierz rozmowę</h2><p id="chatLead">Napisz z profilu albo z listy kandydatów.</p></div></div><div id="chatLog" class="chat-log"></div><form id="chatForm" class="chat-form hidden"><textarea class="field" id="chatBody" rows="2" maxlength="1000" placeholder="Wiadomość" required></textarea><button class="button button-primary" type="submit">Wyślij</button></form></section>
+          </div>
+        </section>
+
+        <section class="view-section" id="view-my-offers">
+          <div class="page-heading"><div><span class="eyebrow">PANEL PRACODAWCY</span><h1>Moje oferty</h1><p>Ogłoszenia tego konta. Z listy otwierasz stronę oferty.</p></div></div>
+          <div class="reports-layout">
+            <section class="panel">
+              <div class="panel-heading"><div><h2 id="offerFormTitle">Nowa oferta</h2><p>Wymagania wpisz po przecinku. Od nich liczy się dopasowanie.</p></div></div>
+              <form id="offerForm" class="form-layout">
+                <input type="hidden" id="offerEditId">
+                <label class="field-label" for="offerTitle">Stanowisko</label>
+                <input class="field" id="offerTitle" required>
+                <div class="form-row">
+                  <div><label class="field-label" for="offerCompany">Firma</label><input class="field" id="offerCompany"></div>
+                  <div><label class="field-label" for="offerLocation">Lokalizacja</label><input class="field" id="offerLocation"></div>
+                </div>
+                <div class="form-row">
+                  <div><label class="field-label" for="offerSalary">Wynagrodzenie</label><input class="field" id="offerSalary" placeholder="np. 6 000–8 000 zł"></div>
+                  <div><label class="field-label" for="offerLevel">Poziom</label><input class="field" id="offerLevel" placeholder="Junior"></div>
+                </div>
+                <div class="form-row">
+                  <div><label class="field-label" for="offerType">Wymiar</label><input class="field" id="offerType" placeholder="Pełny etat"></div>
+                  <div><label class="field-label" for="offerIndustry">Branża</label>
+                    <select class="field" id="offerIndustry"><option>IT</option><option>Gastronomia</option><option>Sprzedaż</option><option>Administracja</option><option>Marketing</option><option>Logistyka</option><option>Medycyna</option><option>Edukacja</option><option>Produkcja</option><option>Budownictwo</option><option>Finanse</option><option>Transport</option><option>Usługi</option><option>Automatyka</option><option>Inne</option></select>
+                  </div>
+                </div>
+                <label class="field-label" for="offerRequirements">Wymagania</label>
+                <input class="field" id="offerRequirements" placeholder="HTML, CSS, JavaScript" required>
+                <label class="field-label" for="offerNice">Dodatkowe atuty</label>
+                <input class="field" id="offerNice" placeholder="React, Figma">
+                <label class="field-label" for="offerDescription">Opis</label>
+                <textarea class="field" id="offerDescription" rows="4" required></textarea>
+                <div class="form-actions"><span class="inline-message" id="offerMessage"></span><button class="button button-ghost" type="button" id="offerCancel">Wyczyść</button><button class="button button-primary" type="submit">Zapisz ofertę</button></div>
+              </form>
+            </section>
+            <section class="panel">
+              <div class="panel-heading"><div><h2>Opublikowane</h2><p>Kliknięcie nazwy otwiera stronę oferty.</p></div></div>
+              <div id="myOfferList"></div>
+            </section>
+          </div>
+        </section>
+
+        <section class="view-section" id="view-matches">
+          <div class="page-heading"><div><span class="eyebrow">TWOJE WYBORY</span><h1>Moje matche</h1><p>Oferty, które polubiłeś i które pracodawca też przyjął.</p></div><div class="job-summary-chip"><span class="stat-icon violet">♡</span><strong id="matchesHeadingCount">0</strong> wspólnych matchy</div></div>
+          <div class="panel"><div class="panel-heading"><div><h2>Wspólne dopasowania</h2><p>Nazwa stanowiska otwiera stronę oferty. Stamtąd przejdziesz do pracodawcy.</p></div><select class="select-field compact-select" id="matchSort"><option value="newest">Ostatnio dodane</option><option value="match">Najlepsze dopasowanie</option></select></div><div id="matchesList" class="matches-list"></div></div>
+        </section>
+
+
+      </div>
+      <footer class="app-footer"><span>JobMatch © <span id="appYear"></span></span><span>Znajdź pracę, która pasuje do Ciebie.</span></footer>
+    </main>
+  </div>
+
+  <div class="modal-backdrop hidden" id="modalBackdrop" role="presentation"><section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><button class="modal-close icon-button" id="modalClose" aria-label="Zamknij">×</button><div id="modalContent"></div></section></div>
+  <div class="toast-region" id="toastRegion" aria-live="polite" aria-atomic="true"></div>
+  <button id="themeToggle" class="theme-toggle" aria-label="Zmień motyw">☾ Tryb ciemny</button>
+<script src="lib/match.js"></script>
+<script src="script.js"></script></body>
 </html>

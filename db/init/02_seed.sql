@@ -1,81 +1,58 @@
---Seed - dane startowe, wrzucane do bazy przy pierwszym uruchomieniu kontenera
---przykładowe rekordy żeby baza nie była pusta
-
---jak backend podłączy SELECT z job_offers, frontend może brać stąd całą listę
-INSERT INTO job_offers (title, company, tags, match_score) VALUES
-    ('Frontend Developer', 'SoftLine', ARRAY['HTML', 'CSS', 'JavaScript'], 92),
-    ('Junior Web Developer', 'CodeWorks', ARRAY['HTML', 'CSS', 'Git'], 84),
-    ('UI Developer', 'DesignHub', ARRAY['CSS', 'RWD', 'JavaScript'], 78),
-    ('Web Support Specialist', 'TechCare', ARRAY['HTML', 'Helpdesk', 'CSS'], 69),
-    ('Junior JavaScript Developer', 'AppNova', ARRAY['JavaScript', 'Git', 'HTML'], 88),
-    ('Frontend Intern', 'StartUpLab', ARRAY['HTML', 'CSS', 'Figma'], 75),
-    ('React Junior Developer', 'WebCraft', ARRAY['JavaScript', 'React', 'CSS'], 90),
-    ('HTML/CSS Specialist', 'PixelForge', ARRAY['HTML', 'CSS', 'RWD'], 81),
-    ('Junior Fullstack Developer', 'ByteBridge', ARRAY['JavaScript', 'SQL', 'Git'], 73),
-    ('QA Tester Junior', 'QualityFirst', ARRAY['Testy', 'HTML', 'Git'], 66),
-    ('Technical Support (Web)', 'HelpDesk Pro', ARRAY['Helpdesk', 'HTML', 'CSS'], 62),
-    ('Junior Backend Developer', 'DataPipe', ARRAY['SQL', 'JavaScript', 'API'], 71);
-
---Użytkownicy testowi - hasła na razie jawne (dev); backend i tak powinien hashować przy rejestracji
-INSERT INTO users (login, password_hash) VALUES
-    ('demo', 'demo123'),
-    ('anna', 'anna123'),
-    ('admin', 'admin123');
-
-
---user_id = id z tabeli users po loginie
-INSERT INTO cvs (user_id, name, position, skills, description) VALUES
-    (
-        (SELECT id FROM users WHERE login = 'demo'),
-        'Front-End Junior',
-        'Frontend Developer',
-        'HTML, CSS, JavaScript',
-        'Student z podstawowym doświadczeniem w projektach webowych.'
-    ),
-    (
-        (SELECT id FROM users WHERE login = 'demo'),
-        'Portfolio 2026',
-        'Junior Web Developer',
-        'HTML, CSS, Git, JavaScript',
-        'Wersja CV pod staż / juniora z naciskiem na projekty własne.'
-    ),
-    (
-        (SELECT id FROM users WHERE login = 'anna'),
-        'Anna - Frontend',
-        'UI Developer',
-        'CSS, RWD, Figma, JavaScript',
-        'Lubię UI i responsywne layouty, szukam pierwszej pracy.'
-    );
-
---Notatki - kilka na demo, annę i admina
-INSERT INTO notes (user_id, text) VALUES
-    ((SELECT id FROM users WHERE login = 'demo'), 'Przygotować portfolio na GitHubie.'),
-    ((SELECT id FROM users WHERE login = 'demo'), 'Powtórzyć flexbox i grid przed rozmową.'),
-    ((SELECT id FROM users WHERE login = 'demo'), 'Sprawdzić oferty z Reactem — match_score wygląda OK.'),
-    ((SELECT id FROM users WHERE login = 'demo'), 'Dopisać projekty z kursu do opisu CV.'),
-    ((SELECT id FROM users WHERE login = 'anna'), 'Uzupełnić CV o projekt z Figmy.'),
-    ((SELECT id FROM users WHERE login = 'anna'), 'Napisać na SoftLine po Juniorze.'),
-    ((SELECT id FROM users WHERE login = 'admin'), 'Konto admin — tylko do testów seeda, bez CV.');
-
---Matche - user po loginie, oferta po title + company (nie po numerku kolejności)
-INSERT INTO matches (user_id, job_id) VALUES
-    (
-        (SELECT id FROM users WHERE login = 'demo'),
-        (SELECT id FROM job_offers WHERE title = 'Frontend Developer' AND company = 'SoftLine')
-    ),
-    (
-        (SELECT id FROM users WHERE login = 'demo'),
-        (SELECT id FROM job_offers WHERE title = 'Junior JavaScript Developer' AND company = 'AppNova')
-    ),
-    (
-        (SELECT id FROM users WHERE login = 'demo'),
-        (SELECT id FROM job_offers WHERE title = 'React Junior Developer' AND company = 'WebCraft')
-    ),
-    (
-        (SELECT id FROM users WHERE login = 'anna'),
-        (SELECT id FROM job_offers WHERE title = 'Frontend Developer' AND company = 'SoftLine')
-    ),
-    (
-        (SELECT id FROM users WHERE login = 'anna'),
-        (SELECT id FROM job_offers WHERE title = 'UI Developer' AND company = 'DesignHub')
-    );
+INSERT INTO job_offers (
+  slug, title, company, category, industry, tags, requirements, nice,
+  location, salary, employment_type, level, posted_on, description
+) VALUES
+  ('job-101', 'Junior Frontend Developer', 'PixelCraft', 'Frontend', 'IT', ARRAY['HTML', 'CSS', 'JavaScript', 'Git']::text[], ARRAY['HTML', 'CSS', 'JavaScript', 'Git']::text[], ARRAY['React', 'Figma']::text[], 'Warszawa / hybrydowo', '6 000–8 000 zł', 'Pełny etat', 'Junior', '2026-11-28'::date, 'Frontend w PixelCraft, hybryda Warszawa. HTML, CSS, JS i git. React nie jest wymagany na start.'),
+  ('job-102', 'React Developer', 'Northstar Labs', 'Frontend', 'IT', ARRAY['React', 'JavaScript', 'TypeScript', 'CSS']::text[], ARRAY['React', 'JavaScript', 'TypeScript', 'CSS']::text[], ARRAY['Redux', 'Testing Library']::text[], 'Zdalnie', '8 000–12 000 zł', 'Pełny etat', 'Mid', '2026-11-30'::date, 'React i TypeScript, zdalnie. Duzo review, malo spotkan.'),
+  ('job-103', 'Junior Backend Developer', 'DataNest', 'Backend', 'IT', ARRAY['Node.js', 'SQL', 'Git', 'REST API']::text[], ARRAY['Node.js', 'SQL', 'Git', 'REST API']::text[], ARRAY['Docker', 'PostgreSQL']::text[], 'Kraków / hybrydowo', '6 500–9 000 zł', 'Pełny etat', 'Junior', '2026-11-25'::date, 'Node.js i SQL, Krakow, 3 dni w biurze. Junior, ktos ogarnia wdrozenie.'),
+  ('job-104', 'Fullstack Developer Intern', 'BrightApps', 'Intern', 'IT', ARRAY['JavaScript', 'React', 'Node.js', 'HTML']::text[], ARRAY['JavaScript', 'React', 'Node.js', 'HTML']::text[], ARRAY['CSS', 'MongoDB']::text[], 'Warszawa / stacjonarnie', '4 000–5 000 zł', 'Staż', 'Staż', '2026-12-01'::date, 'Staz fullstack, Warszawa, na miejscu. JS, React, Node. Platne.'),
+  ('job-105', 'QA Tester', 'Quality Point', 'QA', 'IT', ARRAY['Testing', 'SQL', 'Git', 'Jira']::text[], ARRAY['Testing', 'SQL', 'Git', 'Jira']::text[], ARRAY['Postman', 'JavaScript']::text[], 'Zdalnie', '5 500–7 500 zł', 'Pełny etat', 'Junior', '2026-11-27'::date, 'Tester, zdalnie. Scenariusze, SQL, Jira. Automatow na tym etacie nie ma.'),
+  ('job-106', 'IT Support Specialist', 'CloudDesk', 'Support', 'IT', ARRAY['Helpdesk', 'Windows', 'Networking', 'Communication']::text[], ARRAY['Helpdesk', 'Windows', 'Networking', 'Communication']::text[], ARRAY['Linux', 'Active Directory']::text[], 'Poznań / hybrydowo', '5 000–6 500 zł', 'Pełny etat', 'Junior', '2026-11-22'::date, 'Helpdesk, Poznan, hybryda. Windows, sieci, telefony od ludzi z biura.'),
+  ('job-107', 'Web Developer', 'Mono Studio', 'Fullstack', 'IT', ARRAY['HTML', 'CSS', 'JavaScript', 'PHP', 'SQL']::text[], ARRAY['HTML', 'CSS', 'JavaScript', 'SQL']::text[], ARRAY['PHP', 'WordPress']::text[], 'Łódź / hybrydowo', '7 000–9 500 zł', 'Pełny etat', 'Junior / Mid', '2026-11-29'::date, 'Strony dla klientow, Lodz. HTML/CSS/JS, czasem PHP. Trzeba samemu dowiezc.'),
+  ('job-108', 'Frontend Developer — Design Systems', 'Form&Function', 'Frontend', 'IT', ARRAY['React', 'CSS', 'Figma', 'Accessibility']::text[], ARRAY['React', 'CSS', 'Figma', 'Accessibility']::text[], ARRAY['TypeScript', 'Storybook']::text[], 'Zdalnie', '9 000–13 000 zł', 'B2B', 'Mid', '2026-12-02'::date, 'Design system, React, zdalnie. CSS i Figma, dostepnosc jest w wymaganiach.'),
+  ('job-109', 'Data Analyst Intern', 'MetricFlow', 'Intern', 'IT', ARRAY['SQL', 'Excel', 'Data Analysis', 'Python']::text[], ARRAY['SQL', 'Excel', 'Data Analysis', 'Python']::text[], ARRAY['Power BI', 'Statistics']::text[], 'Warszawa / hybrydowo', '4 500–5 500 zł', 'Staż', 'Staż', '2026-11-26'::date, 'Staz przy danych, Warszawa. SQL, Excel, troche Pythona. Raporty, nie modele.'),
+  ('job-110', 'JavaScript Developer', 'Loopware', 'Frontend', 'IT', ARRAY['JavaScript', 'TypeScript', 'REST API', 'Git']::text[], ARRAY['JavaScript', 'TypeScript', 'REST API', 'Git']::text[], ARRAY['React', 'Jest']::text[], 'Gdańsk / hybrydowo', '7 500–10 000 zł', 'Pełny etat', 'Junior / Mid', '2026-11-24'::date, 'JS/TS, Gdansk, hybryda. Integracje z API.'),
+  ('job-111', 'Manual QA Tester', 'SafeStack', 'QA', 'IT', ARRAY['Testing', 'Jira', 'Postman', 'SQL']::text[], ARRAY['Testing', 'Jira', 'Postman', 'SQL']::text[], ARRAY['API Testing', 'Agile']::text[], 'Wrocław / stacjonarnie', '5 800–7 800 zł', 'Pełny etat', 'Junior', '2026-11-21'::date, 'QA manualne, Wroclaw, biuro. Web i mobile, Jira, Postman.'),
+  ('job-112', 'Technical Support Engineer', 'Netwise', 'Support', 'IT', ARRAY['Networking', 'Linux', 'Helpdesk', 'SQL']::text[], ARRAY['Networking', 'Linux', 'Helpdesk', 'SQL']::text[], ARRAY['Python', 'Cloud']::text[], 'Zdalnie', '6 000–8 000 zł', 'Pełny etat', 'Junior', '2026-11-20'::date, 'Support, zdalnie. Linux, sieci, SQL jak trzeba zajrzec w dane.'),
+  ('job-113', 'Kucharz / Kucharka', 'Bistro Miejski', 'Gastronomia', 'Gastronomia', ARRAY['Gotowanie', 'Kuchnia', 'HACCP', 'Organizacja pracy']::text[], ARRAY['Gotowanie', 'Kuchnia', 'HACCP', 'Organizacja pracy']::text[], ARRAY['Menu', 'Catering']::text[], 'Warszawa', '5 000–6 500 zł', 'Pełny etat', 'Junior / Mid', '2026-12-01'::date, 'Kuchnia, Warszawa. Zmiany, HACCP, przygotowanie dan.'),
+  ('job-114', 'Kelner / Kelnerka', 'Restauracja Ratuszowa', 'Gastronomia', 'Gastronomia', ARRAY['Obsługa gości', 'Komunikacja', 'Sprzedaż', 'Organizacja pracy']::text[], ARRAY['Obsługa gości', 'Komunikacja', 'Sprzedaż', 'Organizacja pracy']::text[], ARRAY['POS', 'Język angielski']::text[], 'Kraków', '4 800–6 000 zł', 'Pełny etat', 'Junior', '2026-11-29'::date, 'Sala w Krakowie. Zamowienia, angielski sie przydaje przy turystach.'),
+  ('job-115', 'Pomoc kuchenna', 'Hotel Park', 'Gastronomia', 'Gastronomia', ARRAY['Kuchnia', 'Higiena', 'Praca zespołowa']::text[], ARRAY['Kuchnia', 'Higiena', 'Praca zespołowa']::text[], ARRAY['HACCP', 'Catering']::text[], 'Gdańsk', '4 500–5 500 zł', 'Pełny etat', 'Początkujący', '2026-11-26'::date, 'Pomoc kuchenna, Gdansk. Skladniki i porzadek. Bez doswiadczenia tez biora.'),
+  ('demo-0-0', 'Doradca klienta', 'Firma demonstracyjna 1', 'Sprzedaż', 'Sprzedaż', ARRAY['Obsługa klienta', 'Sprzedaż', 'Komunikacja']::text[], ARRAY['Obsługa klienta', 'Sprzedaż', 'Komunikacja']::text[], ARRAY[]::text[], 'Warszawa', 'Do uzgodnienia', 'Pełny etat', 'Zależnie od doświadczenia', '2026-12-03'::date, 'Obsluga klientow w salonie, Warszawa. Sprzedaz i reklamacje, bez cold calli.'),
+  ('demo-0-1', 'Doradca klienta', 'Firma demonstracyjna 1', 'Sprzedaż', 'Sprzedaż', ARRAY['Obsługa klienta', 'Sprzedaż', 'Komunikacja']::text[], ARRAY['Obsługa klienta', 'Sprzedaż', 'Komunikacja']::text[], ARRAY[]::text[], 'Gdańsk', 'Do uzgodnienia', 'Pełny etat', 'Zależnie od doświadczenia', '2026-12-03'::date, 'Doradca na punkcie w Gdansku. Wiekszy ruch w weekend.'),
+  ('demo-0-2', 'Doradca klienta', 'Firma demonstracyjna 1', 'Sprzedaż', 'Sprzedaż', ARRAY['Obsługa klienta', 'Sprzedaż', 'Komunikacja']::text[], ARRAY['Obsługa klienta', 'Sprzedaż', 'Komunikacja']::text[], ARRAY[]::text[], 'Wrocław', 'Do uzgodnienia', 'Pełny etat', 'Zależnie od doświadczenia', '2026-12-03'::date, 'Stanowisko w galerii, Wroclaw. Grafik ustalamy co miesiac.'),
+  ('demo-1-0', 'Asystent biura', 'Firma demonstracyjna 2', 'Administracja', 'Administracja', ARRAY['Excel', 'Organizacja pracy', 'Obsługa dokumentów']::text[], ARRAY['Excel', 'Organizacja pracy', 'Obsługa dokumentów']::text[], ARRAY[]::text[], 'Warszawa', 'Do uzgodnienia', 'Pełny etat', 'Zależnie od doświadczenia', '2026-12-03'::date, 'Biuro w Warszawie. Faktury, kalendarz, excel na co dzien.'),
+  ('demo-1-1', 'Asystent biura', 'Firma demonstracyjna 2', 'Administracja', 'Administracja', ARRAY['Excel', 'Organizacja pracy', 'Obsługa dokumentów']::text[], ARRAY['Excel', 'Organizacja pracy', 'Obsługa dokumentów']::text[], ARRAY[]::text[], 'Gdańsk', 'Do uzgodnienia', 'Pełny etat', 'Zależnie od doświadczenia', '2026-12-03'::date, 'Asystent w Gdansku, maly zespol. Duzo telefonow, malo excela.'),
+  ('demo-1-2', 'Asystent biura', 'Firma demonstracyjna 2', 'Administracja', 'Administracja', ARRAY['Excel', 'Organizacja pracy', 'Obsługa dokumentów']::text[], ARRAY['Excel', 'Organizacja pracy', 'Obsługa dokumentów']::text[], ARRAY[]::text[], 'Wrocław', 'Do uzgodnienia', 'Pełny etat', 'Zależnie od doświadczenia', '2026-12-03'::date, 'Wroclaw, administracja. Umowy i poczta, czasem urzad.'),
+  ('demo-2-0', 'Specjalista marketingu', 'Firma demonstracyjna 3', 'Marketing', 'Marketing', ARRAY['SEO', 'Social media', 'Copywriting']::text[], ARRAY['SEO', 'Social media', 'Copywriting']::text[], ARRAY[]::text[], 'Warszawa', 'Do uzgodnienia', 'Pełny etat', 'Zależnie od doświadczenia', '2026-12-03'::date, 'Social media i krotkie teksty. SEO robimy sami.'),
+  ('demo-2-1', 'Specjalista marketingu', 'Firma demonstracyjna 3', 'Marketing', 'Marketing', ARRAY['SEO', 'Social media', 'Copywriting']::text[], ARRAY['SEO', 'Social media', 'Copywriting']::text[], ARRAY[]::text[], 'Gdańsk', 'Do uzgodnienia', 'Pełny etat', 'Zależnie od doświadczenia', '2026-12-03'::date, 'Marketing w Gdansku, glownie instagram lokalnych punktow.'),
+  ('demo-2-2', 'Specjalista marketingu', 'Firma demonstracyjna 3', 'Marketing', 'Marketing', ARRAY['SEO', 'Social media', 'Copywriting']::text[], ARRAY['SEO', 'Social media', 'Copywriting']::text[], ARRAY[]::text[], 'Wrocław', 'Do uzgodnienia', 'Pełny etat', 'Zależnie od doświadczenia', '2026-12-03'::date, 'Wroclaw. Dwie, trzy kampanie w miesiacu, reszta to poprawki na stronie.'),
+  ('demo-3-0', 'Magazynier', 'Firma demonstracyjna 4', 'Logistyka', 'Logistyka', ARRAY['WMS', 'Kompletacja zamówień', 'Organizacja pracy']::text[], ARRAY['WMS', 'Kompletacja zamówień', 'Organizacja pracy']::text[], ARRAY[]::text[], 'Warszawa', 'Do uzgodnienia', 'Pełny etat', 'Zależnie od doświadczenia', '2026-12-03'::date, 'Kompletacja, wozek, zmiana poranna. WMS jest, pokaza.'),
+  ('demo-3-1', 'Magazynier', 'Firma demonstracyjna 4', 'Logistyka', 'Logistyka', ARRAY['WMS', 'Kompletacja zamówień', 'Organizacja pracy']::text[], ARRAY['WMS', 'Kompletacja zamówień', 'Organizacja pracy']::text[], ARRAY[]::text[], 'Gdańsk', 'Do uzgodnienia', 'Pełny etat', 'Zależnie od doświadczenia', '2026-12-03'::date, 'Magazyn przy porcie, Gdansk. Zmiany 12h, dodatek za noc.'),
+  ('demo-3-2', 'Magazynier', 'Firma demonstracyjna 4', 'Logistyka', 'Logistyka', ARRAY['WMS', 'Kompletacja zamówień', 'Organizacja pracy']::text[], ARRAY['WMS', 'Kompletacja zamówień', 'Organizacja pracy']::text[], ARRAY[]::text[], 'Wrocław', 'Do uzgodnienia', 'Pełny etat', 'Zależnie od doświadczenia', '2026-12-03'::date, 'Wroclaw, magazyn czesci. Spokojniej niz e-commerce, ale stany trzeba znac.'),
+  ('demo-4-0', 'Pielęgniarka / Pielęgniarz', 'Firma demonstracyjna 5', 'Medycyna', 'Medycyna', ARRAY['Prawo wykonywania zawodu', 'Opieka nad pacjentem', 'Pierwsza pomoc']::text[], ARRAY['Prawo wykonywania zawodu', 'Opieka nad pacjentem', 'Pierwsza pomoc']::text[], ARRAY[]::text[], 'Warszawa', 'Do uzgodnienia', 'Pełny etat', 'Zależnie od doświadczenia', '2026-12-03'::date, 'Oddzial, dyzury 12h. PWZ konieczne.'),
+  ('demo-4-1', 'Pielęgniarka / Pielęgniarz', 'Firma demonstracyjna 5', 'Medycyna', 'Medycyna', ARRAY['Prawo wykonywania zawodu', 'Opieka nad pacjentem', 'Pierwsza pomoc']::text[], ARRAY['Prawo wykonywania zawodu', 'Opieka nad pacjentem', 'Pierwsza pomoc']::text[], ARRAY[]::text[], 'Gdańsk', 'Do uzgodnienia', 'Pełny etat', 'Zależnie od doświadczenia', '2026-12-03'::date, 'Przychodnia w Gdansku, bez nocy. Zabiegi i dokumentacja.'),
+  ('demo-4-2', 'Pielęgniarka / Pielęgniarz', 'Firma demonstracyjna 5', 'Medycyna', 'Medycyna', ARRAY['Prawo wykonywania zawodu', 'Opieka nad pacjentem', 'Pierwsza pomoc']::text[], ARRAY['Prawo wykonywania zawodu', 'Opieka nad pacjentem', 'Pierwsza pomoc']::text[], ARRAY[]::text[], 'Wrocław', 'Do uzgodnienia', 'Pełny etat', 'Zależnie od doświadczenia', '2026-12-03'::date, 'Wroclaw, opieka dlugoterminowa. Dojazd do pacjentow w ciagu dnia.'),
+  ('demo-5-0', 'Nauczyciel', 'Firma demonstracyjna 6', 'Edukacja', 'Edukacja', ARRAY['Pedagogika', 'Dydaktyka', 'Komunikacja']::text[], ARRAY['Pedagogika', 'Dydaktyka', 'Komunikacja']::text[], ARRAY[]::text[], 'Warszawa', 'Do uzgodnienia', 'Pełny etat', 'Zależnie od doświadczenia', '2026-12-03'::date, 'Szkola podstawowa, Warszawa, etat. Przedmiot do ustalenia.'),
+  ('demo-5-1', 'Nauczyciel', 'Firma demonstracyjna 6', 'Edukacja', 'Edukacja', ARRAY['Pedagogika', 'Dydaktyka', 'Komunikacja']::text[], ARRAY['Pedagogika', 'Dydaktyka', 'Komunikacja']::text[], ARRAY[]::text[], 'Gdańsk', 'Do uzgodnienia', 'Pełny etat', 'Zależnie od doświadczenia', '2026-12-03'::date, 'Gdansk, liceum. Godziny dopołudniowe.'),
+  ('demo-5-2', 'Nauczyciel', 'Firma demonstracyjna 6', 'Edukacja', 'Edukacja', ARRAY['Pedagogika', 'Dydaktyka', 'Komunikacja']::text[], ARRAY['Pedagogika', 'Dydaktyka', 'Komunikacja']::text[], ARRAY[]::text[], 'Wrocław', 'Do uzgodnienia', 'Pełny etat', 'Zależnie od doświadczenia', '2026-12-03'::date, 'Wroclaw, zajecia dodatkowe po poludniu. Na start nie pelny etat.'),
+  ('demo-6-0', 'Operator maszyn', 'Firma demonstracyjna 7', 'Produkcja', 'Produkcja', ARRAY['Obsługa maszyn', 'BHP', 'Kontrola jakości']::text[], ARRAY['Obsługa maszyn', 'BHP', 'Kontrola jakości']::text[], ARRAY[]::text[], 'Warszawa', 'Do uzgodnienia', 'Pełny etat', 'Zależnie od doświadczenia', '2026-12-03'::date, 'Linia, 3 zmiany. BHP i kontrola na stanowisku.'),
+  ('demo-6-1', 'Operator maszyn', 'Firma demonstracyjna 7', 'Produkcja', 'Produkcja', ARRAY['Obsługa maszyn', 'BHP', 'Kontrola jakości']::text[], ARRAY['Obsługa maszyn', 'BHP', 'Kontrola jakości']::text[], ARRAY[]::text[], 'Gdańsk', 'Do uzgodnienia', 'Pełny etat', 'Zależnie od doświadczenia', '2026-12-03'::date, 'Gdansk, zaklad przy obwodnicy. Zmiana dzienna, weekendy wolne.'),
+  ('demo-6-2', 'Operator maszyn', 'Firma demonstracyjna 7', 'Produkcja', 'Produkcja', ARRAY['Obsługa maszyn', 'BHP', 'Kontrola jakości']::text[], ARRAY['Obsługa maszyn', 'BHP', 'Kontrola jakości']::text[], ARRAY[]::text[], 'Wrocław', 'Do uzgodnienia', 'Pełny etat', 'Zależnie od doświadczenia', '2026-12-03'::date, 'Wroclaw. Maszyny CNC, wdrozenie ze dwa tygodnie.'),
+  ('demo-7-0', 'Elektryk', 'Firma demonstracyjna 8', 'Budownictwo', 'Budownictwo', ARRAY['SEP', 'Instalacje elektryczne', 'BHP']::text[], ARRAY['SEP', 'Instalacje elektryczne', 'BHP']::text[], ARRAY[]::text[], 'Warszawa', 'Do uzgodnienia', 'Pełny etat', 'Zależnie od doświadczenia', '2026-12-03'::date, 'Instalacje na budowach, Warszawa. SEP do 1kV.'),
+  ('demo-7-1', 'Elektryk', 'Firma demonstracyjna 8', 'Budownictwo', 'Budownictwo', ARRAY['SEP', 'Instalacje elektryczne', 'BHP']::text[], ARRAY['SEP', 'Instalacje elektryczne', 'BHP']::text[], ARRAY[]::text[], 'Gdańsk', 'Do uzgodnienia', 'Pełny etat', 'Zależnie od doświadczenia', '2026-12-03'::date, 'Serwis w Gdansku, awarie u klientow. Auto sluzbowe.'),
+  ('demo-7-2', 'Elektryk', 'Firma demonstracyjna 8', 'Budownictwo', 'Budownictwo', ARRAY['SEP', 'Instalacje elektryczne', 'BHP']::text[], ARRAY['SEP', 'Instalacje elektryczne', 'BHP']::text[], ARRAY[]::text[], 'Wrocław', 'Do uzgodnienia', 'Pełny etat', 'Zależnie od doświadczenia', '2026-12-03'::date, 'Wroclaw, utrzymanie hali. Staly obiekt, nie budowy.'),
+  ('demo-8-0', 'Księgowy', 'Firma demonstracyjna 9', 'Finanse', 'Finanse', ARRAY['Excel', 'Księgowość', 'Podatki']::text[], ARRAY['Excel', 'Księgowość', 'Podatki']::text[], ARRAY[]::text[], 'Warszawa', 'Do uzgodnienia', 'Pełny etat', 'Zależnie od doświadczenia', '2026-12-03'::date, 'Pelna ksiegowosc, kilka spolek. Excel i podatki.'),
+  ('demo-8-1', 'Księgowy', 'Firma demonstracyjna 9', 'Finanse', 'Finanse', ARRAY['Excel', 'Księgowość', 'Podatki']::text[], ARRAY['Excel', 'Księgowość', 'Podatki']::text[], ARRAY[]::text[], 'Gdańsk', 'Do uzgodnienia', 'Pełny etat', 'Zależnie od doświadczenia', '2026-12-03'::date, 'Biuro rachunkowe, Gdansk. Duzo JDG.'),
+  ('demo-8-2', 'Księgowy', 'Firma demonstracyjna 9', 'Finanse', 'Finanse', ARRAY['Excel', 'Księgowość', 'Podatki']::text[], ARRAY['Excel', 'Księgowość', 'Podatki']::text[], ARRAY[]::text[], 'Wrocław', 'Do uzgodnienia', 'Pełny etat', 'Zależnie od doświadczenia', '2026-12-03'::date, 'Wroclaw, jedna firma produkcyjna. Ksiegowosc i kadry w duecie.'),
+  ('demo-9-0', 'Kierowca', 'Firma demonstracyjna 10', 'Transport', 'Transport', ARRAY['Prawo jazdy C', 'Transport', 'Logistyka']::text[], ARRAY['Prawo jazdy C', 'Transport', 'Logistyka']::text[], ARRAY[]::text[], 'Warszawa', 'Do uzgodnienia', 'Pełny etat', 'Zależnie od doświadczenia', '2026-12-03'::date, 'Prawo jazdy C. Trasy krajowe, nocleg czasem wychodzi.'),
+  ('demo-9-1', 'Kierowca', 'Firma demonstracyjna 10', 'Transport', 'Transport', ARRAY['Prawo jazdy C', 'Transport', 'Logistyka']::text[], ARRAY['Prawo jazdy C', 'Transport', 'Logistyka']::text[], ARRAY[]::text[], 'Gdańsk', 'Do uzgodnienia', 'Pełny etat', 'Zależnie od doświadczenia', '2026-12-03'::date, 'Gdansk, dowozy po Trojmiescie. Powrot tego samego dnia.'),
+  ('demo-9-2', 'Kierowca', 'Firma demonstracyjna 10', 'Transport', 'Transport', ARRAY['Prawo jazdy C', 'Transport', 'Logistyka']::text[], ARRAY['Prawo jazdy C', 'Transport', 'Logistyka']::text[], ARRAY[]::text[], 'Wrocław', 'Do uzgodnienia', 'Pełny etat', 'Zależnie od doświadczenia', '2026-12-03'::date, 'Wroclaw - Poznan i z powrotem, stala trasa.'),
+  ('demo-10-0', 'Fryzjer', 'Firma demonstracyjna 11', 'Usługi', 'Usługi', ARRAY['Strzyżenie', 'Koloryzacja', 'Obsługa klienta']::text[], ARRAY['Strzyżenie', 'Koloryzacja', 'Obsługa klienta']::text[], ARRAY[]::text[], 'Warszawa', 'Do uzgodnienia', 'Pełny etat', 'Zależnie od doświadczenia', '2026-12-03'::date, 'Salon w centrum Warszawy. Strzyzenie i koloryzacja, prowizja.'),
+  ('demo-10-1', 'Fryzjer', 'Firma demonstracyjna 11', 'Usługi', 'Usługi', ARRAY['Strzyżenie', 'Koloryzacja', 'Obsługa klienta']::text[], ARRAY['Strzyżenie', 'Koloryzacja', 'Obsługa klienta']::text[], ARRAY[]::text[], 'Gdańsk', 'Do uzgodnienia', 'Pełny etat', 'Zależnie od doświadczenia', '2026-12-03'::date, 'Gdansk, maly salon. Grafik 4 dni, niedziele zamkniete.'),
+  ('demo-10-2', 'Fryzjer', 'Firma demonstracyjna 11', 'Usługi', 'Usługi', ARRAY['Strzyżenie', 'Koloryzacja', 'Obsługa klienta']::text[], ARRAY['Strzyżenie', 'Koloryzacja', 'Obsługa klienta']::text[], ARRAY[]::text[], 'Wrocław', 'Do uzgodnienia', 'Pełny etat', 'Zależnie od doświadczenia', '2026-12-03'::date, 'Wroclaw. Szukamy kogos do koloryzacji, meskie strzyzenie jest pokryte.'),
+  ('demo-11-0', 'Automatyk', 'Firma demonstracyjna 12', 'Automatyka', 'Automatyka', ARRAY['PLC', 'SCADA', 'Diagnostyka']::text[], ARRAY['PLC', 'SCADA', 'Diagnostyka']::text[], ARRAY[]::text[], 'Warszawa', 'Do uzgodnienia', 'Pełny etat', 'Zależnie od doświadczenia', '2026-12-03'::date, 'PLC na linii, Warszawa. Diagnostyka, dyzur telefoniczny raz w miesiacu.'),
+  ('demo-11-1', 'Automatyk', 'Firma demonstracyjna 12', 'Automatyka', 'Automatyka', ARRAY['PLC', 'SCADA', 'Diagnostyka']::text[], ARRAY['PLC', 'SCADA', 'Diagnostyka']::text[], ARRAY[]::text[], 'Gdańsk', 'Do uzgodnienia', 'Pełny etat', 'Zależnie od doświadczenia', '2026-12-03'::date, 'Gdansk, utrzymanie ruchu. SCADA juz stoi.'),
+  ('demo-11-2', 'Automatyk', 'Firma demonstracyjna 12', 'Automatyka', 'Automatyka', ARRAY['PLC', 'SCADA', 'Diagnostyka']::text[], ARRAY['PLC', 'SCADA', 'Diagnostyka']::text[], ARRAY[]::text[], 'Wrocław', 'Do uzgodnienia', 'Pełny etat', 'Zależnie od doświadczenia', '2026-12-03'::date, 'Wroclaw. Najpierw szafa, potem etat przy utrzymaniu.'),
+  ('demo-12-0', 'Senior Software Developer', 'Firma demonstracyjna 13', 'IT', 'IT', ARRAY['Java', 'SQL', 'Git', 'Architektura systemów']::text[], ARRAY['Java', 'SQL', 'Git', 'Architektura systemów']::text[], ARRAY[]::text[], 'Warszawa', 'Do uzgodnienia', 'Pełny etat', 'Zależnie od doświadczenia', '2026-12-03'::date, 'Java i SQL, decyzje przy architekturze. Zespol 6 osob, Mokotow.'),
+  ('demo-12-1', 'Senior Software Developer', 'Firma demonstracyjna 13', 'IT', 'IT', ARRAY['Java', 'SQL', 'Git', 'Architektura systemów']::text[], ARRAY['Java', 'SQL', 'Git', 'Architektura systemów']::text[], ARRAY[]::text[], 'Gdańsk', 'Do uzgodnienia', 'Pełny etat', 'Zależnie od doświadczenia', '2026-12-03'::date, 'Gdansk, hybryda. Stary kod i nowe serwisy obok siebie.'),
+  ('demo-12-2', 'Senior Software Developer', 'Firma demonstracyjna 13', 'IT', 'IT', ARRAY['Java', 'SQL', 'Git', 'Architektura systemów']::text[], ARRAY['Java', 'SQL', 'Git', 'Architektura systemów']::text[], ARRAY[]::text[], 'Wrocław', 'Do uzgodnienia', 'Pełny etat', 'Zależnie od doświadczenia', '2026-12-03'::date, 'Wroclaw. Senior, ale bez zarzadzania ludzmi. Kod i review.');

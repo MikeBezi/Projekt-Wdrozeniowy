@@ -1,0 +1,72 @@
+.register-choice {
+  margin: 14px 0 4px;
+  padding: 12px 13px;
+  border: 1px solid #e4e9f4;
+  border-radius: 11px;
+  background: #f8faff;
+}
+
+.register-choice label {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #46536d;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.register-choice input {
+  accent-color: var(--primary);
+  width: 15px;
+  height: 15px;
+}
+
+.register-choice small {
+  display: block;
+  margin: 5px 0 0 24px;
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.cv-form-section {
+  padding: 12px 14px;
+  margin: 12px 0 2px;
+  border-radius: 11px;
+  background: #f5f7fc;
+  border: 1px solid #e9edf5;
+}
+
+.cv-form-section h3 {
+  margin: 0;
+  color: #34415d;
+  font: 800 12px Manrope,sans-serif;
+}
+
+.cv-form-section p {
+  margin: 3px 0 0;
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.cv-form-panel .form-layout {
+  gap: 5px;
+}
+
+.cv-form-panel .field-label {
+  margin-top: 10px;
+}
+
+@media(max-width:600px) {
+  .register-choice {
+    padding: 10px;
+  }
+
+  .cv-form-panel {
+    padding: 17px;
+  }
+
+  .cv-form-panel .form-row {
+    grid-template-columns: 1fr;
+  }
+}

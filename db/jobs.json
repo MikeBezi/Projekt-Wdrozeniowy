@@ -1,0 +1,1378 @@
+[
+  {
+    "id": "job-101",
+    "title": "Junior Frontend Developer",
+    "company": "PixelCraft",
+    "category": "Frontend",
+    "tags": [
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "Git"
+    ],
+    "location": "Warszawa / hybrydowo",
+    "salary": "6 000–8 000 zł",
+    "type": "Pełny etat",
+    "level": "Junior",
+    "date": "2026-11-28",
+    "description": "Frontend w PixelCraft, hybryda Warszawa. HTML, CSS, JS i git. React nie jest wymagany na start.",
+    "requirements": [
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "Git"
+    ],
+    "nice": [
+      "React",
+      "Figma"
+    ],
+    "industry": "IT"
+  },
+  {
+    "id": "job-102",
+    "title": "React Developer",
+    "company": "Northstar Labs",
+    "category": "Frontend",
+    "tags": [
+      "React",
+      "JavaScript",
+      "TypeScript",
+      "CSS"
+    ],
+    "location": "Zdalnie",
+    "salary": "8 000–12 000 zł",
+    "type": "Pełny etat",
+    "level": "Mid",
+    "date": "2026-11-30",
+    "description": "React i TypeScript, zdalnie. Duzo review, malo spotkan.",
+    "requirements": [
+      "React",
+      "JavaScript",
+      "TypeScript",
+      "CSS"
+    ],
+    "nice": [
+      "Redux",
+      "Testing Library"
+    ],
+    "industry": "IT"
+  },
+  {
+    "id": "job-103",
+    "title": "Junior Backend Developer",
+    "company": "DataNest",
+    "category": "Backend",
+    "tags": [
+      "Node.js",
+      "SQL",
+      "Git",
+      "REST API"
+    ],
+    "location": "Kraków / hybrydowo",
+    "salary": "6 500–9 000 zł",
+    "type": "Pełny etat",
+    "level": "Junior",
+    "date": "2026-11-25",
+    "description": "Node.js i SQL, Krakow, 3 dni w biurze. Junior, ktos ogarnia wdrozenie.",
+    "requirements": [
+      "Node.js",
+      "SQL",
+      "Git",
+      "REST API"
+    ],
+    "nice": [
+      "Docker",
+      "PostgreSQL"
+    ],
+    "industry": "IT"
+  },
+  {
+    "id": "job-104",
+    "title": "Fullstack Developer Intern",
+    "company": "BrightApps",
+    "category": "Intern",
+    "tags": [
+      "JavaScript",
+      "React",
+      "Node.js",
+      "HTML"
+    ],
+    "location": "Warszawa / stacjonarnie",
+    "salary": "4 000–5 000 zł",
+    "type": "Staż",
+    "level": "Staż",
+    "date": "2026-12-01",
+    "description": "Staz fullstack, Warszawa, na miejscu. JS, React, Node. Platne.",
+    "requirements": [
+      "JavaScript",
+      "React",
+      "Node.js",
+      "HTML"
+    ],
+    "nice": [
+      "CSS",
+      "MongoDB"
+    ],
+    "industry": "IT"
+  },
+  {
+    "id": "job-105",
+    "title": "QA Tester",
+    "company": "Quality Point",
+    "category": "QA",
+    "tags": [
+      "Testing",
+      "SQL",
+      "Git",
+      "Jira"
+    ],
+    "location": "Zdalnie",
+    "salary": "5 500–7 500 zł",
+    "type": "Pełny etat",
+    "level": "Junior",
+    "date": "2026-11-27",
+    "description": "Tester, zdalnie. Scenariusze, SQL, Jira. Automatow na tym etacie nie ma.",
+    "requirements": [
+      "Testing",
+      "SQL",
+      "Git",
+      "Jira"
+    ],
+    "nice": [
+      "Postman",
+      "JavaScript"
+    ],
+    "industry": "IT"
+  },
+  {
+    "id": "job-106",
+    "title": "IT Support Specialist",
+    "company": "CloudDesk",
+    "category": "Support",
+    "tags": [
+      "Helpdesk",
+      "Windows",
+      "Networking",
+      "Communication"
+    ],
+    "location": "Poznań / hybrydowo",
+    "salary": "5 000–6 500 zł",
+    "type": "Pełny etat",
+    "level": "Junior",
+    "date": "2026-11-22",
+    "description": "Helpdesk, Poznan, hybryda. Windows, sieci, telefony od ludzi z biura.",
+    "requirements": [
+      "Helpdesk",
+      "Windows",
+      "Networking",
+      "Communication"
+    ],
+    "nice": [
+      "Linux",
+      "Active Directory"
+    ],
+    "industry": "IT"
+  },
+  {
+    "id": "job-107",
+    "title": "Web Developer",
+    "company": "Mono Studio",
+    "category": "Fullstack",
+    "tags": [
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "PHP",
+      "SQL"
+    ],
+    "location": "Łódź / hybrydowo",
+    "salary": "7 000–9 500 zł",
+    "type": "Pełny etat",
+    "level": "Junior / Mid",
+    "date": "2026-11-29",
+    "description": "Strony dla klientow, Lodz. HTML/CSS/JS, czasem PHP. Trzeba samemu dowiezc.",
+    "requirements": [
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "SQL"
+    ],
+    "nice": [
+      "PHP",
+      "WordPress"
+    ],
+    "industry": "IT"
+  },
+  {
+    "id": "job-108",
+    "title": "Frontend Developer — Design Systems",
+    "company": "Form&Function",
+    "category": "Frontend",
+    "tags": [
+      "React",
+      "CSS",
+      "Figma",
+      "Accessibility"
+    ],
+    "location": "Zdalnie",
+    "salary": "9 000–13 000 zł",
+    "type": "B2B",
+    "level": "Mid",
+    "date": "2026-12-02",
+    "description": "Design system, React, zdalnie. CSS i Figma, dostepnosc jest w wymaganiach.",
+    "requirements": [
+      "React",
+      "CSS",
+      "Figma",
+      "Accessibility"
+    ],
+    "nice": [
+      "TypeScript",
+      "Storybook"
+    ],
+    "industry": "IT"
+  },
+  {
+    "id": "job-109",
+    "title": "Data Analyst Intern",
+    "company": "MetricFlow",
+    "category": "Intern",
+    "tags": [
+      "SQL",
+      "Excel",
+      "Data Analysis",
+      "Python"
+    ],
+    "location": "Warszawa / hybrydowo",
+    "salary": "4 500–5 500 zł",
+    "type": "Staż",
+    "level": "Staż",
+    "date": "2026-11-26",
+    "description": "Staz przy danych, Warszawa. SQL, Excel, troche Pythona. Raporty, nie modele.",
+    "requirements": [
+      "SQL",
+      "Excel",
+      "Data Analysis",
+      "Python"
+    ],
+    "nice": [
+      "Power BI",
+      "Statistics"
+    ],
+    "industry": "IT"
+  },
+  {
+    "id": "job-110",
+    "title": "JavaScript Developer",
+    "company": "Loopware",
+    "category": "Frontend",
+    "tags": [
+      "JavaScript",
+      "TypeScript",
+      "REST API",
+      "Git"
+    ],
+    "location": "Gdańsk / hybrydowo",
+    "salary": "7 500–10 000 zł",
+    "type": "Pełny etat",
+    "level": "Junior / Mid",
+    "date": "2026-11-24",
+    "description": "JS/TS, Gdansk, hybryda. Integracje z API.",
+    "requirements": [
+      "JavaScript",
+      "TypeScript",
+      "REST API",
+      "Git"
+    ],
+    "nice": [
+      "React",
+      "Jest"
+    ],
+    "industry": "IT"
+  },
+  {
+    "id": "job-111",
+    "title": "Manual QA Tester",
+    "company": "SafeStack",
+    "category": "QA",
+    "tags": [
+      "Testing",
+      "Jira",
+      "Postman",
+      "SQL"
+    ],
+    "location": "Wrocław / stacjonarnie",
+    "salary": "5 800–7 800 zł",
+    "type": "Pełny etat",
+    "level": "Junior",
+    "date": "2026-11-21",
+    "description": "QA manualne, Wroclaw, biuro. Web i mobile, Jira, Postman.",
+    "requirements": [
+      "Testing",
+      "Jira",
+      "Postman",
+      "SQL"
+    ],
+    "nice": [
+      "API Testing",
+      "Agile"
+    ],
+    "industry": "IT"
+  },
+  {
+    "id": "job-112",
+    "title": "Technical Support Engineer",
+    "company": "Netwise",
+    "category": "Support",
+    "tags": [
+      "Networking",
+      "Linux",
+      "Helpdesk",
+      "SQL"
+    ],
+    "location": "Zdalnie",
+    "salary": "6 000–8 000 zł",
+    "type": "Pełny etat",
+    "level": "Junior",
+    "date": "2026-11-20",
+    "description": "Support, zdalnie. Linux, sieci, SQL jak trzeba zajrzec w dane.",
+    "requirements": [
+      "Networking",
+      "Linux",
+      "Helpdesk",
+      "SQL"
+    ],
+    "nice": [
+      "Python",
+      "Cloud"
+    ],
+    "industry": "IT"
+  },
+  {
+    "id": "job-113",
+    "title": "Kucharz / Kucharka",
+    "company": "Bistro Miejski",
+    "category": "Gastronomia",
+    "industry": "Gastronomia",
+    "tags": [
+      "Gotowanie",
+      "Kuchnia",
+      "HACCP",
+      "Organizacja pracy"
+    ],
+    "location": "Warszawa",
+    "salary": "5 000–6 500 zł",
+    "type": "Pełny etat",
+    "level": "Junior / Mid",
+    "date": "2026-12-01",
+    "description": "Kuchnia, Warszawa. Zmiany, HACCP, przygotowanie dan.",
+    "requirements": [
+      "Gotowanie",
+      "Kuchnia",
+      "HACCP",
+      "Organizacja pracy"
+    ],
+    "nice": [
+      "Menu",
+      "Catering"
+    ]
+  },
+  {
+    "id": "job-114",
+    "title": "Kelner / Kelnerka",
+    "company": "Restauracja Ratuszowa",
+    "category": "Gastronomia",
+    "industry": "Gastronomia",
+    "tags": [
+      "Obsługa gości",
+      "Komunikacja",
+      "Sprzedaż",
+      "Organizacja pracy"
+    ],
+    "location": "Kraków",
+    "salary": "4 800–6 000 zł",
+    "type": "Pełny etat",
+    "level": "Junior",
+    "date": "2026-11-29",
+    "description": "Sala w Krakowie. Zamowienia, angielski sie przydaje przy turystach.",
+    "requirements": [
+      "Obsługa gości",
+      "Komunikacja",
+      "Sprzedaż",
+      "Organizacja pracy"
+    ],
+    "nice": [
+      "POS",
+      "Język angielski"
+    ]
+  },
+  {
+    "id": "job-115",
+    "title": "Pomoc kuchenna",
+    "company": "Hotel Park",
+    "category": "Gastronomia",
+    "industry": "Gastronomia",
+    "tags": [
+      "Kuchnia",
+      "Higiena",
+      "Praca zespołowa"
+    ],
+    "location": "Gdańsk",
+    "salary": "4 500–5 500 zł",
+    "type": "Pełny etat",
+    "level": "Początkujący",
+    "date": "2026-11-26",
+    "description": "Pomoc kuchenna, Gdansk. Skladniki i porzadek. Bez doswiadczenia tez biora.",
+    "requirements": [
+      "Kuchnia",
+      "Higiena",
+      "Praca zespołowa"
+    ],
+    "nice": [
+      "HACCP",
+      "Catering"
+    ]
+  },
+  {
+    "id": "demo-0-0",
+    "title": "Doradca klienta",
+    "company": "Firma demonstracyjna 1",
+    "category": "Sprzedaż",
+    "industry": "Sprzedaż",
+    "tags": [
+      "Obsługa klienta",
+      "Sprzedaż",
+      "Komunikacja"
+    ],
+    "requirements": [
+      "Obsługa klienta",
+      "Sprzedaż",
+      "Komunikacja"
+    ],
+    "nice": [],
+    "location": "Warszawa",
+    "salary": "Do uzgodnienia",
+    "type": "Pełny etat",
+    "level": "Zależnie od doświadczenia",
+    "date": "2026-12-03",
+    "description": "Obsluga klientow w salonie, Warszawa. Sprzedaz i reklamacje, bez cold calli."
+  },
+  {
+    "id": "demo-0-1",
+    "title": "Doradca klienta",
+    "company": "Firma demonstracyjna 1",
+    "category": "Sprzedaż",
+    "industry": "Sprzedaż",
+    "tags": [
+      "Obsługa klienta",
+      "Sprzedaż",
+      "Komunikacja"
+    ],
+    "requirements": [
+      "Obsługa klienta",
+      "Sprzedaż",
+      "Komunikacja"
+    ],
+    "nice": [],
+    "location": "Gdańsk",
+    "salary": "Do uzgodnienia",
+    "type": "Pełny etat",
+    "level": "Zależnie od doświadczenia",
+    "date": "2026-12-03",
+    "description": "Doradca na punkcie w Gdansku. Wiekszy ruch w weekend."
+  },
+  {
+    "id": "demo-0-2",
+    "title": "Doradca klienta",
+    "company": "Firma demonstracyjna 1",
+    "category": "Sprzedaż",
+    "industry": "Sprzedaż",
+    "tags": [
+      "Obsługa klienta",
+      "Sprzedaż",
+      "Komunikacja"
+    ],
+    "requirements": [
+      "Obsługa klienta",
+      "Sprzedaż",
+      "Komunikacja"
+    ],
+    "nice": [],
+    "location": "Wrocław",
+    "salary": "Do uzgodnienia",
+    "type": "Pełny etat",
+    "level": "Zależnie od doświadczenia",
+    "date": "2026-12-03",
+    "description": "Stanowisko w galerii, Wroclaw. Grafik ustalamy co miesiac."
+  },
+  {
+    "id": "demo-1-0",
+    "title": "Asystent biura",
+    "company": "Firma demonstracyjna 2",
+    "category": "Administracja",
+    "industry": "Administracja",
+    "tags": [
+      "Excel",
+      "Organizacja pracy",
+      "Obsługa dokumentów"
+    ],
+    "requirements": [
+      "Excel",
+      "Organizacja pracy",
+      "Obsługa dokumentów"
+    ],
+    "nice": [],
+    "location": "Warszawa",
+    "salary": "Do uzgodnienia",
+    "type": "Pełny etat",
+    "level": "Zależnie od doświadczenia",
+    "date": "2026-12-03",
+    "description": "Biuro w Warszawie. Faktury, kalendarz, excel na co dzien."
+  },
+  {
+    "id": "demo-1-1",
+    "title": "Asystent biura",
+    "company": "Firma demonstracyjna 2",
+    "category": "Administracja",
+    "industry": "Administracja",
+    "tags": [
+      "Excel",
+      "Organizacja pracy",
+      "Obsługa dokumentów"
+    ],
+    "requirements": [
+      "Excel",
+      "Organizacja pracy",
+      "Obsługa dokumentów"
+    ],
+    "nice": [],
+    "location": "Gdańsk",
+    "salary": "Do uzgodnienia",
+    "type": "Pełny etat",
+    "level": "Zależnie od doświadczenia",
+    "date": "2026-12-03",
+    "description": "Asystent w Gdansku, maly zespol. Duzo telefonow, malo excela."
+  },
+  {
+    "id": "demo-1-2",
+    "title": "Asystent biura",
+    "company": "Firma demonstracyjna 2",
+    "category": "Administracja",
+    "industry": "Administracja",
+    "tags": [
+      "Excel",
+      "Organizacja pracy",
+      "Obsługa dokumentów"
+    ],
+    "requirements": [
+      "Excel",
+      "Organizacja pracy",
+      "Obsługa dokumentów"
+    ],
+    "nice": [],
+    "location": "Wrocław",
+    "salary": "Do uzgodnienia",
+    "type": "Pełny etat",
+    "level": "Zależnie od doświadczenia",
+    "date": "2026-12-03",
+    "description": "Wroclaw, administracja. Umowy i poczta, czasem urzad."
+  },
+  {
+    "id": "demo-2-0",
+    "title": "Specjalista marketingu",
+    "company": "Firma demonstracyjna 3",
+    "category": "Marketing",
+    "industry": "Marketing",
+    "tags": [
+      "SEO",
+      "Social media",
+      "Copywriting"
+    ],
+    "requirements": [
+      "SEO",
+      "Social media",
+      "Copywriting"
+    ],
+    "nice": [],
+    "location": "Warszawa",
+    "salary": "Do uzgodnienia",
+    "type": "Pełny etat",
+    "level": "Zależnie od doświadczenia",
+    "date": "2026-12-03",
+    "description": "Social media i krotkie teksty. SEO robimy sami."
+  },
+  {
+    "id": "demo-2-1",
+    "title": "Specjalista marketingu",
+    "company": "Firma demonstracyjna 3",
+    "category": "Marketing",
+    "industry": "Marketing",
+    "tags": [
+      "SEO",
+      "Social media",
+      "Copywriting"
+    ],
+    "requirements": [
+      "SEO",
+      "Social media",
+      "Copywriting"
+    ],
+    "nice": [],
+    "location": "Gdańsk",
+    "salary": "Do uzgodnienia",
+    "type": "Pełny etat",
+    "level": "Zależnie od doświadczenia",
+    "date": "2026-12-03",
+    "description": "Marketing w Gdansku, glownie instagram lokalnych punktow."
+  },
+  {
+    "id": "demo-2-2",
+    "title": "Specjalista marketingu",
+    "company": "Firma demonstracyjna 3",
+    "category": "Marketing",
+    "industry": "Marketing",
+    "tags": [
+      "SEO",
+      "Social media",
+      "Copywriting"
+    ],
+    "requirements": [
+      "SEO",
+      "Social media",
+      "Copywriting"
+    ],
+    "nice": [],
+    "location": "Wrocław",
+    "salary": "Do uzgodnienia",
+    "type": "Pełny etat",
+    "level": "Zależnie od doświadczenia",
+    "date": "2026-12-03",
+    "description": "Wroclaw. Dwie, trzy kampanie w miesiacu, reszta to poprawki na stronie."
+  },
+  {
+    "id": "demo-3-0",
+    "title": "Magazynier",
+    "company": "Firma demonstracyjna 4",
+    "category": "Logistyka",
+    "industry": "Logistyka",
+    "tags": [
+      "WMS",
+      "Kompletacja zamówień",
+      "Organizacja pracy"
+    ],
+    "requirements": [
+      "WMS",
+      "Kompletacja zamówień",
+      "Organizacja pracy"
+    ],
+    "nice": [],
+    "location": "Warszawa",
+    "salary": "Do uzgodnienia",
+    "type": "Pełny etat",
+    "level": "Zależnie od doświadczenia",
+    "date": "2026-12-03",
+    "description": "Kompletacja, wozek, zmiana poranna. WMS jest, pokaza."
+  },
+  {
+    "id": "demo-3-1",
+    "title": "Magazynier",
+    "company": "Firma demonstracyjna 4",
+    "category": "Logistyka",
+    "industry": "Logistyka",
+    "tags": [
+      "WMS",
+      "Kompletacja zamówień",
+      "Organizacja pracy"
+    ],
+    "requirements": [
+      "WMS",
+      "Kompletacja zamówień",
+      "Organizacja pracy"
+    ],
+    "nice": [],
+    "location": "Gdańsk",
+    "salary": "Do uzgodnienia",
+    "type": "Pełny etat",
+    "level": "Zależnie od doświadczenia",
+    "date": "2026-12-03",
+    "description": "Magazyn przy porcie, Gdansk. Zmiany 12h, dodatek za noc."
+  },
+  {
+    "id": "demo-3-2",
+    "title": "Magazynier",
+    "company": "Firma demonstracyjna 4",
+    "category": "Logistyka",
+    "industry": "Logistyka",
+    "tags": [
+      "WMS",
+      "Kompletacja zamówień",
+      "Organizacja pracy"
+    ],
+    "requirements": [
+      "WMS",
+      "Kompletacja zamówień",
+      "Organizacja pracy"
+    ],
+    "nice": [],
+    "location": "Wrocław",
+    "salary": "Do uzgodnienia",
+    "type": "Pełny etat",
+    "level": "Zależnie od doświadczenia",
+    "date": "2026-12-03",
+    "description": "Wroclaw, magazyn czesci. Spokojniej niz e-commerce, ale stany trzeba znac."
+  },
+  {
+    "id": "demo-4-0",
+    "title": "Pielęgniarka / Pielęgniarz",
+    "company": "Firma demonstracyjna 5",
+    "category": "Medycyna",
+    "industry": "Medycyna",
+    "tags": [
+      "Prawo wykonywania zawodu",
+      "Opieka nad pacjentem",
+      "Pierwsza pomoc"
+    ],
+    "requirements": [
+      "Prawo wykonywania zawodu",
+      "Opieka nad pacjentem",
+      "Pierwsza pomoc"
+    ],
+    "nice": [],
+    "location": "Warszawa",
+    "salary": "Do uzgodnienia",
+    "type": "Pełny etat",
+    "level": "Zależnie od doświadczenia",
+    "date": "2026-12-03",
+    "description": "Oddzial, dyzury 12h. PWZ konieczne."
+  },
+  {
+    "id": "demo-4-1",
+    "title": "Pielęgniarka / Pielęgniarz",
+    "company": "Firma demonstracyjna 5",
+    "category": "Medycyna",
+    "industry": "Medycyna",
+    "tags": [
+      "Prawo wykonywania zawodu",
+      "Opieka nad pacjentem",
+      "Pierwsza pomoc"
+    ],
+    "requirements": [
+      "Prawo wykonywania zawodu",
+      "Opieka nad pacjentem",
+      "Pierwsza pomoc"
+    ],
+    "nice": [],
+    "location": "Gdańsk",
+    "salary": "Do uzgodnienia",
+    "type": "Pełny etat",
+    "level": "Zależnie od doświadczenia",
+    "date": "2026-12-03",
+    "description": "Przychodnia w Gdansku, bez nocy. Zabiegi i dokumentacja."
+  },
+  {
+    "id": "demo-4-2",
+    "title": "Pielęgniarka / Pielęgniarz",
+    "company": "Firma demonstracyjna 5",
+    "category": "Medycyna",
+    "industry": "Medycyna",
+    "tags": [
+      "Prawo wykonywania zawodu",
+      "Opieka nad pacjentem",
+      "Pierwsza pomoc"
+    ],
+    "requirements": [
+      "Prawo wykonywania zawodu",
+      "Opieka nad pacjentem",
+      "Pierwsza pomoc"
+    ],
+    "nice": [],
+    "location": "Wrocław",
+    "salary": "Do uzgodnienia",
+    "type": "Pełny etat",
+    "level": "Zależnie od doświadczenia",
+    "date": "2026-12-03",
+    "description": "Wroclaw, opieka dlugoterminowa. Dojazd do pacjentow w ciagu dnia."
+  },
+  {
+    "id": "demo-5-0",
+    "title": "Nauczyciel",
+    "company": "Firma demonstracyjna 6",
+    "category": "Edukacja",
+    "industry": "Edukacja",
+    "tags": [
+      "Pedagogika",
+      "Dydaktyka",
+      "Komunikacja"
+    ],
+    "requirements": [
+      "Pedagogika",
+      "Dydaktyka",
+      "Komunikacja"
+    ],
+    "nice": [],
+    "location": "Warszawa",
+    "salary": "Do uzgodnienia",
+    "type": "Pełny etat",
+    "level": "Zależnie od doświadczenia",
+    "date": "2026-12-03",
+    "description": "Szkola podstawowa, Warszawa, etat. Przedmiot do ustalenia."
+  },
+  {
+    "id": "demo-5-1",
+    "title": "Nauczyciel",
+    "company": "Firma demonstracyjna 6",
+    "category": "Edukacja",
+    "industry": "Edukacja",
+    "tags": [
+      "Pedagogika",
+      "Dydaktyka",
+      "Komunikacja"
+    ],
+    "requirements": [
+      "Pedagogika",
+      "Dydaktyka",
+      "Komunikacja"
+    ],
+    "nice": [],
+    "location": "Gdańsk",
+    "salary": "Do uzgodnienia",
+    "type": "Pełny etat",
+    "level": "Zależnie od doświadczenia",
+    "date": "2026-12-03",
+    "description": "Gdansk, liceum. Godziny dopołudniowe."
+  },
+  {
+    "id": "demo-5-2",
+    "title": "Nauczyciel",
+    "company": "Firma demonstracyjna 6",
+    "category": "Edukacja",
+    "industry": "Edukacja",
+    "tags": [
+      "Pedagogika",
+      "Dydaktyka",
+      "Komunikacja"
+    ],
+    "requirements": [
+      "Pedagogika",
+      "Dydaktyka",
+      "Komunikacja"
+    ],
+    "nice": [],
+    "location": "Wrocław",
+    "salary": "Do uzgodnienia",
+    "type": "Pełny etat",
+    "level": "Zależnie od doświadczenia",
+    "date": "2026-12-03",
+    "description": "Wroclaw, zajecia dodatkowe po poludniu. Na start nie pelny etat."
+  },
+  {
+    "id": "demo-6-0",
+    "title": "Operator maszyn",
+    "company": "Firma demonstracyjna 7",
+    "category": "Produkcja",
+    "industry": "Produkcja",
+    "tags": [
+      "Obsługa maszyn",
+      "BHP",
+      "Kontrola jakości"
+    ],
+    "requirements": [
+      "Obsługa maszyn",
+      "BHP",
+      "Kontrola jakości"
+    ],
+    "nice": [],
+    "location": "Warszawa",
+    "salary": "Do uzgodnienia",
+    "type": "Pełny etat",
+    "level": "Zależnie od doświadczenia",
+    "date": "2026-12-03",
+    "description": "Linia, 3 zmiany. BHP i kontrola na stanowisku."
+  },
+  {
+    "id": "demo-6-1",
+    "title": "Operator maszyn",
+    "company": "Firma demonstracyjna 7",
+    "category": "Produkcja",
+    "industry": "Produkcja",
+    "tags": [
+      "Obsługa maszyn",
+      "BHP",
+      "Kontrola jakości"
+    ],
+    "requirements": [
+      "Obsługa maszyn",
+      "BHP",
+      "Kontrola jakości"
+    ],
+    "nice": [],
+    "location": "Gdańsk",
+    "salary": "Do uzgodnienia",
+    "type": "Pełny etat",
+    "level": "Zależnie od doświadczenia",
+    "date": "2026-12-03",
+    "description": "Gdansk, zaklad przy obwodnicy. Zmiana dzienna, weekendy wolne."
+  },
+  {
+    "id": "demo-6-2",
+    "title": "Operator maszyn",
+    "company": "Firma demonstracyjna 7",
+    "category": "Produkcja",
+    "industry": "Produkcja",
+    "tags": [
+      "Obsługa maszyn",
+      "BHP",
+      "Kontrola jakości"
+    ],
+    "requirements": [
+      "Obsługa maszyn",
+      "BHP",
+      "Kontrola jakości"
+    ],
+    "nice": [],
+    "location": "Wrocław",
+    "salary": "Do uzgodnienia",
+    "type": "Pełny etat",
+    "level": "Zależnie od doświadczenia",
+    "date": "2026-12-03",
+    "description": "Wroclaw. Maszyny CNC, wdrozenie ze dwa tygodnie."
+  },
+  {
+    "id": "demo-7-0",
+    "title": "Elektryk",
+    "company": "Firma demonstracyjna 8",
+    "category": "Budownictwo",
+    "industry": "Budownictwo",
+    "tags": [
+      "SEP",
+      "Instalacje elektryczne",
+      "BHP"
+    ],
+    "requirements": [
+      "SEP",
+      "Instalacje elektryczne",
+      "BHP"
+    ],
+    "nice": [],
+    "location": "Warszawa",
+    "salary": "Do uzgodnienia",
+    "type": "Pełny etat",
+    "level": "Zależnie od doświadczenia",
+    "date": "2026-12-03",
+    "description": "Instalacje na budowach, Warszawa. SEP do 1kV."
+  },
+  {
+    "id": "demo-7-1",
+    "title": "Elektryk",
+    "company": "Firma demonstracyjna 8",
+    "category": "Budownictwo",
+    "industry": "Budownictwo",
+    "tags": [
+      "SEP",
+      "Instalacje elektryczne",
+      "BHP"
+    ],
+    "requirements": [
+      "SEP",
+      "Instalacje elektryczne",
+      "BHP"
+    ],
+    "nice": [],
+    "location": "Gdańsk",
+    "salary": "Do uzgodnienia",
+    "type": "Pełny etat",
+    "level": "Zależnie od doświadczenia",
+    "date": "2026-12-03",
+    "description": "Serwis w Gdansku, awarie u klientow. Auto sluzbowe."
+  },
+  {
+    "id": "demo-7-2",
+    "title": "Elektryk",
+    "company": "Firma demonstracyjna 8",
+    "category": "Budownictwo",
+    "industry": "Budownictwo",
+    "tags": [
+      "SEP",
+      "Instalacje elektryczne",
+      "BHP"
+    ],
+    "requirements": [
+      "SEP",
+      "Instalacje elektryczne",
+      "BHP"
+    ],
+    "nice": [],
+    "location": "Wrocław",
+    "salary": "Do uzgodnienia",
+    "type": "Pełny etat",
+    "level": "Zależnie od doświadczenia",
+    "date": "2026-12-03",
+    "description": "Wroclaw, utrzymanie hali. Staly obiekt, nie budowy."
+  },
+  {
+    "id": "demo-8-0",
+    "title": "Księgowy",
+    "company": "Firma demonstracyjna 9",
+    "category": "Finanse",
+    "industry": "Finanse",
+    "tags": [
+      "Excel",
+      "Księgowość",
+      "Podatki"
+    ],
+    "requirements": [
+      "Excel",
+      "Księgowość",
+      "Podatki"
+    ],
+    "nice": [],
+    "location": "Warszawa",
+    "salary": "Do uzgodnienia",
+    "type": "Pełny etat",
+    "level": "Zależnie od doświadczenia",
+    "date": "2026-12-03",
+    "description": "Pelna ksiegowosc, kilka spolek. Excel i podatki."
+  },
+  {
+    "id": "demo-8-1",
+    "title": "Księgowy",
+    "company": "Firma demonstracyjna 9",
+    "category": "Finanse",
+    "industry": "Finanse",
+    "tags": [
+      "Excel",
+      "Księgowość",
+      "Podatki"
+    ],
+    "requirements": [
+      "Excel",
+      "Księgowość",
+      "Podatki"
+    ],
+    "nice": [],
+    "location": "Gdańsk",
+    "salary": "Do uzgodnienia",
+    "type": "Pełny etat",
+    "level": "Zależnie od doświadczenia",
+    "date": "2026-12-03",
+    "description": "Biuro rachunkowe, Gdansk. Duzo JDG."
+  },
+  {
+    "id": "demo-8-2",
+    "title": "Księgowy",
+    "company": "Firma demonstracyjna 9",
+    "category": "Finanse",
+    "industry": "Finanse",
+    "tags": [
+      "Excel",
+      "Księgowość",
+      "Podatki"
+    ],
+    "requirements": [
+      "Excel",
+      "Księgowość",
+      "Podatki"
+    ],
+    "nice": [],
+    "location": "Wrocław",
+    "salary": "Do uzgodnienia",
+    "type": "Pełny etat",
+    "level": "Zależnie od doświadczenia",
+    "date": "2026-12-03",
+    "description": "Wroclaw, jedna firma produkcyjna. Ksiegowosc i kadry w duecie."
+  },
+  {
+    "id": "demo-9-0",
+    "title": "Kierowca",
+    "company": "Firma demonstracyjna 10",
+    "category": "Transport",
+    "industry": "Transport",
+    "tags": [
+      "Prawo jazdy C",
+      "Transport",
+      "Logistyka"
+    ],
+    "requirements": [
+      "Prawo jazdy C",
+      "Transport",
+      "Logistyka"
+    ],
+    "nice": [],
+    "location": "Warszawa",
+    "salary": "Do uzgodnienia",
+    "type": "Pełny etat",
+    "level": "Zależnie od doświadczenia",
+    "date": "2026-12-03",
+    "description": "Prawo jazdy C. Trasy krajowe, nocleg czasem wychodzi."
+  },
+  {
+    "id": "demo-9-1",
+    "title": "Kierowca",
+    "company": "Firma demonstracyjna 10",
+    "category": "Transport",
+    "industry": "Transport",
+    "tags": [
+      "Prawo jazdy C",
+      "Transport",
+      "Logistyka"
+    ],
+    "requirements": [
+      "Prawo jazdy C",
+      "Transport",
+      "Logistyka"
+    ],
+    "nice": [],
+    "location": "Gdańsk",
+    "salary": "Do uzgodnienia",
+    "type": "Pełny etat",
+    "level": "Zależnie od doświadczenia",
+    "date": "2026-12-03",
+    "description": "Gdansk, dowozy po Trojmiescie. Powrot tego samego dnia."
+  },
+  {
+    "id": "demo-9-2",
+    "title": "Kierowca",
+    "company": "Firma demonstracyjna 10",
+    "category": "Transport",
+    "industry": "Transport",
+    "tags": [
+      "Prawo jazdy C",
+      "Transport",
+      "Logistyka"
+    ],
+    "requirements": [
+      "Prawo jazdy C",
+      "Transport",
+      "Logistyka"
+    ],
+    "nice": [],
+    "location": "Wrocław",
+    "salary": "Do uzgodnienia",
+    "type": "Pełny etat",
+    "level": "Zależnie od doświadczenia",
+    "date": "2026-12-03",
+    "description": "Wroclaw - Poznan i z powrotem, stala trasa."
+  },
+  {
+    "id": "demo-10-0",
+    "title": "Fryzjer",
+    "company": "Firma demonstracyjna 11",
+    "category": "Usługi",
+    "industry": "Usługi",
+    "tags": [
+      "Strzyżenie",
+      "Koloryzacja",
+      "Obsługa klienta"
+    ],
+    "requirements": [
+      "Strzyżenie",
+      "Koloryzacja",
+      "Obsługa klienta"
+    ],
+    "nice": [],
+    "location": "Warszawa",
+    "salary": "Do uzgodnienia",
+    "type": "Pełny etat",
+    "level": "Zależnie od doświadczenia",
+    "date": "2026-12-03",
+    "description": "Salon w centrum Warszawy. Strzyzenie i koloryzacja, prowizja."
+  },
+  {
+    "id": "demo-10-1",
+    "title": "Fryzjer",
+    "company": "Firma demonstracyjna 11",
+    "category": "Usługi",
+    "industry": "Usługi",
+    "tags": [
+      "Strzyżenie",
+      "Koloryzacja",
+      "Obsługa klienta"
+    ],
+    "requirements": [
+      "Strzyżenie",
+      "Koloryzacja",
+      "Obsługa klienta"
+    ],
+    "nice": [],
+    "location": "Gdańsk",
+    "salary": "Do uzgodnienia",
+    "type": "Pełny etat",
+    "level": "Zależnie od doświadczenia",
+    "date": "2026-12-03",
+    "description": "Gdansk, maly salon. Grafik 4 dni, niedziele zamkniete."
+  },
+  {
+    "id": "demo-10-2",
+    "title": "Fryzjer",
+    "company": "Firma demonstracyjna 11",
+    "category": "Usługi",
+    "industry": "Usługi",
+    "tags": [
+      "Strzyżenie",
+      "Koloryzacja",
+      "Obsługa klienta"
+    ],
+    "requirements": [
+      "Strzyżenie",
+      "Koloryzacja",
+      "Obsługa klienta"
+    ],
+    "nice": [],
+    "location": "Wrocław",
+    "salary": "Do uzgodnienia",
+    "type": "Pełny etat",
+    "level": "Zależnie od doświadczenia",
+    "date": "2026-12-03",
+    "description": "Wroclaw. Szukamy kogos do koloryzacji, meskie strzyzenie jest pokryte."
+  },
+  {
+    "id": "demo-11-0",
+    "title": "Automatyk",
+    "company": "Firma demonstracyjna 12",
+    "category": "Automatyka",
+    "industry": "Automatyka",
+    "tags": [
+      "PLC",
+      "SCADA",
+      "Diagnostyka"
+    ],
+    "requirements": [
+      "PLC",
+      "SCADA",
+      "Diagnostyka"
+    ],
+    "nice": [],
+    "location": "Warszawa",
+    "salary": "Do uzgodnienia",
+    "type": "Pełny etat",
+    "level": "Zależnie od doświadczenia",
+    "date": "2026-12-03",
+    "description": "PLC na linii, Warszawa. Diagnostyka, dyzur telefoniczny raz w miesiacu."
+  },
+  {
+    "id": "demo-11-1",
+    "title": "Automatyk",
+    "company": "Firma demonstracyjna 12",
+    "category": "Automatyka",
+    "industry": "Automatyka",
+    "tags": [
+      "PLC",
+      "SCADA",
+      "Diagnostyka"
+    ],
+    "requirements": [
+      "PLC",
+      "SCADA",
+      "Diagnostyka"
+    ],
+    "nice": [],
+    "location": "Gdańsk",
+    "salary": "Do uzgodnienia",
+    "type": "Pełny etat",
+    "level": "Zależnie od doświadczenia",
+    "date": "2026-12-03",
+    "description": "Gdansk, utrzymanie ruchu. SCADA juz stoi."
+  },
+  {
+    "id": "demo-11-2",
+    "title": "Automatyk",
+    "company": "Firma demonstracyjna 12",
+    "category": "Automatyka",
+    "industry": "Automatyka",
+    "tags": [
+      "PLC",
+      "SCADA",
+      "Diagnostyka"
+    ],
+    "requirements": [
+      "PLC",
+      "SCADA",
+      "Diagnostyka"
+    ],
+    "nice": [],
+    "location": "Wrocław",
+    "salary": "Do uzgodnienia",
+    "type": "Pełny etat",
+    "level": "Zależnie od doświadczenia",
+    "date": "2026-12-03",
+    "description": "Wroclaw. Najpierw szafa, potem etat przy utrzymaniu."
+  },
+  {
+    "id": "demo-12-0",
+    "title": "Senior Software Developer",
+    "company": "Firma demonstracyjna 13",
+    "category": "IT",
+    "industry": "IT",
+    "tags": [
+      "Java",
+      "SQL",
+      "Git",
+      "Architektura systemów"
+    ],
+    "requirements": [
+      "Java",
+      "SQL",
+      "Git",
+      "Architektura systemów"
+    ],
+    "nice": [],
+    "location": "Warszawa",
+    "salary": "Do uzgodnienia",
+    "type": "Pełny etat",
+    "level": "Zależnie od doświadczenia",
+    "date": "2026-12-03",
+    "description": "Java i SQL, decyzje przy architekturze. Zespol 6 osob, Mokotow."
+  },
+  {
+    "id": "demo-12-1",
+    "title": "Senior Software Developer",
+    "company": "Firma demonstracyjna 13",
+    "category": "IT",
+    "industry": "IT",
+    "tags": [
+      "Java",
+      "SQL",
+      "Git",
+      "Architektura systemów"
+    ],
+    "requirements": [
+      "Java",
+      "SQL",
+      "Git",
+      "Architektura systemów"
+    ],
+    "nice": [],
+    "location": "Gdańsk",
+    "salary": "Do uzgodnienia",
+    "type": "Pełny etat",
+    "level": "Zależnie od doświadczenia",
+    "date": "2026-12-03",
+    "description": "Gdansk, hybryda. Stary kod i nowe serwisy obok siebie."
+  },
+  {
+    "id": "demo-12-2",
+    "title": "Senior Software Developer",
+    "company": "Firma demonstracyjna 13",
+    "category": "IT",
+    "industry": "IT",
+    "tags": [
+      "Java",
+      "SQL",
+      "Git",
+      "Architektura systemów"
+    ],
+    "requirements": [
+      "Java",
+      "SQL",
+      "Git",
+      "Architektura systemów"
+    ],
+    "nice": [],
+    "location": "Wrocław",
+    "salary": "Do uzgodnienia",
+    "type": "Pełny etat",
+    "level": "Zależnie od doświadczenia",
+    "date": "2026-12-03",
+    "description": "Wroclaw. Senior, ale bez zarzadzania ludzmi. Kod i review."
+  }
+]
