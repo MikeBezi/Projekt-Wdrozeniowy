@@ -42,7 +42,7 @@
           <div id="passwordRules" class="password-rules hidden" aria-live="polite"></div><div id="authMessage" class="form-message" role="status" aria-live="polite"></div>
           <button class="button button-primary button-wide" id="authSubmit" type="submit">Zaloguj się <span>→</span></button>
         </form>
-        <button type="button" class="text-button" id="recoverAccount">Nie pamiętasz loginu lub hasła?</button><p class="auth-legal">Kontynuując, korzystasz z demonstracyjnej wersji aplikacji. Konta, CV i dopasowania zapisuje lokalna baza. Oryginał pliku CV zostaje w tej przeglądarce.</p>
+        <button type="button" class="text-button" id="recoverAccount">Nie pamiętasz loginu lub hasła?</button>
       </section>
     </main>
     <footer class="auth-footer">© <span id="year"></span> JobMatch <span>•</span> Znajdź swoje miejsce.</footer>
@@ -96,7 +96,7 @@
         </section>
 
         <section class="view-section" id="view-admin">
-          <div class="page-heading"><div><span class="eyebrow">ADMINISTRACJA</span><h1>Pulpit</h1><p>Zgłoszenia, konta i blokady. To konto nie ma profilu kandydata.</p></div></div>
+          <div class="page-heading"><div><span class="eyebrow">ADMINISTRACJA</span><h1>Pulpit</h1></div></div>
           <div class="stats-grid">
             <button type="button" class="stat-card admin-stat" data-view="reports"><span class="stat-top">Zgłoszenia</span><strong id="adminReportCount">0</strong><small>niezamknięte</small></button>
             <button type="button" class="stat-card admin-stat" data-view="accounts"><span class="stat-top">Użytkownicy</span><strong id="adminUserCount">0</strong><small>kandydaci</small></button>
@@ -116,15 +116,15 @@
         </section>
 
         <section class="view-section" id="view-reports">
-          <div class="page-heading"><div><span class="eyebrow">ZGŁOSZENIA</span><h1 id="reportHeading">Zgłoszenia</h1><p id="reportLead">Kolejka spraw. Status i blokadę ustawia admin.</p></div></div>
+          <div class="page-heading"><div><span class="eyebrow">ZGŁOSZENIA</span><h1 id="reportHeading">Zgłoszenia</h1><p id="reportLead" class="hidden"></p></div></div>
           <section class="panel">
-            <div class="panel-heading"><div><h2 id="reportListTitle">Zgłoszenia</h2><p>Profil zgłasza się z jego karty, ofertę ze szczegółów.</p></div></div>
+            <div class="panel-heading"><div><h2 id="reportListTitle">Zgłoszenia</h2></div></div>
             <div id="reportList"></div>
           </section>
         </section>
 
         <section class="view-section" id="view-accounts">
-          <div class="page-heading"><div><span class="eyebrow">ADMINISTRACJA</span><h1>Konta</h1><p>Nazwa otwiera profil. Blokada kończy sesję i nie puszcza na logowanie.</p></div></div>
+          <div class="page-heading"><div><span class="eyebrow">ADMINISTRACJA</span><h1>Konta</h1></div></div>
           <div class="reports-layout">
             <section class="panel"><div class="panel-heading"><div><h2>Użytkownicy</h2><p id="accountUserCount">0 kont</p></div></div><div id="accountUsers"></div></section>
             <section class="panel"><div class="panel-heading"><div><h2>Pracodawcy</h2><p id="accountEmployerCount">0 kont</p></div></div><div id="accountEmployers"></div></section>
@@ -132,7 +132,7 @@
         </section>
 
         <section class="view-section" id="view-blocked">
-          <div class="page-heading"><div><span class="eyebrow">ADMINISTRACJA</span><h1>Zablokowane</h1><p>Te same konta, tylko z blokadą. Nazwa otwiera profil, także zablokowany.</p></div></div>
+          <div class="page-heading"><div><span class="eyebrow">ADMINISTRACJA</span><h1>Zablokowane</h1></div></div>
           <section class="panel"><div class="panel-heading"><div><h2>Konta bez logowania</h2><p id="blockedCount">0 kont</p></div></div><div id="blockedAccounts"></div></section>
         </section>
 
@@ -147,7 +147,7 @@
         </section>
 
         <section class="view-section" id="view-candidates">
-          <div class="page-heading"><div><span class="eyebrow">PANEL PRACODAWCY</span><h1>Kandydaci</h1><p>Osoby, które polubiły ofertę. Serce bierze, krzyżyk odrzuca.</p></div></div>
+          <div class="page-heading"><div><span class="eyebrow">PANEL PRACODAWCY</span><h1>Kandydaci</h1><p>Osoby, które polubiły ofertę.</p></div></div>
           <section class="panel"><div class="panel-heading"><div><h2>Kolejka</h2><p id="candidateCount">0 osób</p></div></div><div id="candidateDeck" class="job-grid"></div></section>
           <section class="panel"><div class="panel-heading"><div><h2>Matche</h2><p id="employerMatchCount">0 osób</p></div></div><div id="employerMatchList"></div></section>
         </section>
@@ -161,7 +161,7 @@
         </section>
 
         <section class="view-section" id="view-my-offers">
-          <div class="page-heading"><div><span class="eyebrow">PANEL PRACODAWCY</span><h1>Moje oferty</h1><p>Ogłoszenia tego konta. Z listy otwierasz stronę oferty.</p></div></div>
+          <div class="page-heading"><div><span class="eyebrow">PANEL PRACODAWCY</span><h1>Moje oferty</h1></div></div>
           <div class="reports-layout">
             <section class="panel">
               <div class="panel-heading"><div><h2 id="offerFormTitle">Nowa oferta</h2><p>Wymagania wpisz po przecinku. Od nich liczy się dopasowanie.</p></div></div>

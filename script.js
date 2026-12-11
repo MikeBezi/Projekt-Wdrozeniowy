@@ -452,7 +452,8 @@ async function loadReports(){
     const data = await api('/api/reports');
     const admin = currentUser.role === 'admin';
     $('reportHeading').textContent = admin ? 'Kolejka zgłoszeń' : 'Twoje zgłoszenia';
-    $('reportLead').textContent = admin ? 'Status i blokadę ustawiasz tutaj.' : 'Tu widać status, także po zgłoszeniu fałszywego konta. Odpowiedź admina jest pod treścią.';
+    $('reportLead').textContent = admin ? '' : 'Tu widać status, także po zgłoszeniu fałszywego konta.';
+    $('reportLead').classList.toggle('hidden', admin);
     $('reportListTitle').textContent = admin ? 'Wszystkie zgłoszenia' : 'Twoje zgłoszenia';
     $('reportList').innerHTML = data.reports.length ? data.reports.map(reportCard).join('') : '<div class="empty-inline">' + (admin ? 'Brak zgłoszeń.' : 'Nie masz zgłoszeń. Fałszywe konto zgłaszasz z jego profilu, ofertę ze strony oferty.') + '</div>';
   } catch (error) {
